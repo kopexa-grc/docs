@@ -3,6 +3,7 @@
 	"icon": "Lock",
 	"pages": [
 		"verarbeitungstaetigkeiten",
+		"aufbewahrungsrichtlinien",
 		"schwellenwertanalyse",
 		"dsfa"
 	]

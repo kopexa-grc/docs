@@ -1,0 +1,84 @@
+---
+title: Aufbewahrungsrichtlinien
+icon: Archive
+description: Löschfristen mit Fristbeginn, Dauer und Maßnahme für dein Löschkonzept festlegen
+---
+
+Eine **Aufbewahrungsrichtlinie** beschreibt, wie lange Daten aufbewahrt werden und was danach mit ihnen geschieht. Du verknüpfst sie mit Informationswerten (Datenkategorien). Die Verarbeitungstätigkeiten zeigen dann die Richtlinien ihrer Informationswerte an. Zusammen bilden die Richtlinien die Löschregeln deines Löschkonzepts (DIN 66398, Art. 5 Abs. 1 lit. e und Art. 17 DSGVO).
+
+<Path items={[
+  { label: "Einstellungen", icon: "Settings" },
+  { label: "Aufbewahrungsrichtlinien" },
+]} />
+
+## Die Angaben einer Richtlinie
+
+- **Rechtsgrundlagen der Aufbewahrung:** warum du die Daten so lange aufbewahren darfst oder musst, zum Beispiel eine gesetzliche Aufbewahrungspflicht.
+- **Aufbewahrungsfrist:** wie lange, zum Beispiel 6 Monate oder 10 Jahre.
+- **Fristbeginn:** ab wann die Frist läuft (siehe unten).
+- **Maßnahme:** Löschen oder Anonymisieren nach Ablauf der Frist.
+- **Übergangsfrist vor Löschung** (optional): zusätzliche Zeit, etwa für eine Prüfung. Dafür brauchst du eine eigene Rechtsgrundlage.
+
+Kopexa fasst die Regel in einem Satz zusammen, zum Beispiel „6 Monate ab Abschluss des Vorgangs (Versand der Absage), danach löschen“. Den Satz siehst du in der Übersicht beim Anlegen und überall, wo du eine Richtlinie mit einem Informationswert verknüpfst. So siehst du sofort, ob die Regel stimmt.
+
+## Richtlinie anlegen
+
+Über **Aufbewahrungsrichtlinie anlegen** führt dich ein Assistent in vier Schritten durch die Angaben:
+
+1. **Grunddaten:** Name und Beschreibung.
+2. **Frist:** Aufbewahrungsfrist, Fristbeginn und die Rechtsgrundlagen der Aufbewahrung.
+3. **Nach Ablauf:** Maßnahme und optional die Übergangsfrist mit ihren Rechtsgrundlagen.
+4. **Übersicht:** die Regel als Satz und alle Angaben zum Prüfen.
+
+![Übersicht im Assistenten mit der Regel als Satz](./images/aufbewahrung-assistent-uebersicht.png)
+
+Pflicht sind nur der Name, die Aufbewahrungsfrist und mindestens eine Rechtsgrundlage. In der Richtlinie selbst änderst du die Angaben später in den Bereichen **Frist**, **Nach Ablauf** und **Informationswerte**.
+
+## Fristbeginn
+
+Der Fristbeginn besteht aus drei Teilen.
+
+### Ereignis
+
+Das Ereignis, mit dem die Frist beginnt:
+
+![Auswahl des Fristbeginns mit einem Hinweis zu jedem Ereignis](./images/aufbewahrung-fristbeginn-ereignis.png)
+
+| Ereignis | Typische Beispiele |
+|---|---|
+| Erhebung der Daten | Logdaten, Videoaufnahmen, Besucherlisten |
+| Abschluss des Vorgangs | Bewerbung abgelehnt, Ticket geschlossen, Projekt beendet |
+| Ende des Vertrags | Vertragsunterlagen eines einzelnen Vertrags |
+| Ende der Geschäftsbeziehung | Kundenstammdaten über mehrere Verträge hinweg |
+| Ende des Beschäftigungsverhältnisses | Personalakte, Zeiterfassung |
+| Letzte Interaktion | Inaktive Kundenkonten, Interessenten |
+| Widerruf der Einwilligung oder Widerspruch | Newsletter, Marketing |
+| Sonstiges Ereignis | Alles andere, du beschreibst es selbst |
+
+### Präzisierung
+
+Im Feld **Präzisierung** hältst du fest, was das Ereignis bei euch genau bedeutet, etwa „Versand der Absage an die bewerbende Person“ beim Abschluss des Vorgangs. Das Feld ist freiwillig, hilft aber bei Prüfungen und wenn mehrere Personen Löschungen durchführen.
+
+Wählst du **Sonstiges Ereignis**, heißt das Feld **Ereignis beschreiben** und ist Pflicht, zum Beispiel „Abschluss der Jahresabschlussprüfung“ oder „Ende der Mitgliedschaft“.
+
+### Frist zählt ab
+
+Hier legst du fest, ob die Frist am **Tag des Ereignisses** beginnt oder erst am **Monatsende** oder **Jahresende**, also am Ende des Monats oder Kalenderjahres, in dem das Ereignis eintritt. Für steuer- und handelsrechtliche Unterlagen beginnt die Frist mit dem Schluss des Kalenderjahres (§ 147 Abs. 4 AO, § 257 Abs. 5 HGB).
+
+![Auswahl „Frist zählt ab“ mit Tag des Ereignisses, Monatsende und Jahresende](./images/aufbewahrung-frist-zaehlt-ab.png)
+
+## Beispiele
+
+| Richtlinie | Frist | Ereignis | Präzisierung | Frist zählt ab |
+|---|---|---|---|---|
+| Buchungsbelege und Rechnungen | 8 Jahre | Erhebung der Daten | Ausstellung oder Eingang der Rechnung | Jahresende |
+| Bewerbungsunterlagen | 6 Monate | Abschluss des Vorgangs | Versand der Absage | Tag des Ereignisses |
+| Nachweis der Newsletter-Einwilligung | 3 Jahre | Widerruf der Einwilligung oder Widerspruch | Abmeldung über den Link im Newsletter | Jahresende |
+
+<Callout title="Kein automatisches Löschen">
+Kopexa dokumentiert deine Löschregeln. Es berechnet keine Löschtermine für einzelne Datensätze und löscht keine Daten in anderen Systemen.
+</Callout>
+
+<Callout title="Frühere Option „zum Jahresende“">
+Richtlinien, die früher den Fristbeginn „zum Jahresende“ hatten, zeigt Kopexa jetzt als **Erhebung der Daten**, gerechnet ab **Jahresende**. Prüfe sie und wähle bei Bedarf ein passenderes Ereignis.
+</Callout>
