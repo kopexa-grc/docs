@@ -1,0 +1,125 @@
+---
+title: Verträge
+icon: FilePen
+description: Die Verträge mit deinen Lieferanten anlegen, belegen und im Blick behalten
+---
+
+Unter **Verträge** verwaltest du die Verträge mit deinen Lieferanten als eigene Einträge: Art, Status, Laufzeit, Kündigungsfristen und das unterschriebene Exemplar. Jeder Vertrag gehört zu genau einem [Lieferanten](../vendors/index.mdx).
+
+Kopexa wertet die Verträge an mehreren Stellen aus:
+
+- Der **Auftragsverarbeitungsvertrag (AVV)** eines Lieferanten erscheint mit einer Ampel in dessen Datenverarbeitung ([AVV und Drittländer](./datenschutz.mdx)).
+- **Standardvertragsklauseln** und **interne Datenschutzvorschriften** verknüpfst du mit den Drittländern, in denen der Lieferant Daten verarbeitet.
+- Kündigungsfristen und Vertragsenden erinnern dich rechtzeitig ([Fristen und Erinnerungen](./fristen.mdx)).
+
+## Wo finde ich die Verträge?
+
+<Path items={[
+  { label: "Organisation", icon: "PackageSearch" },
+  { label: "Drittparteien" },
+  { label: "Verträge", icon: "FilePen" },
+]} />
+
+Die Liste zeigt die Verträge aller Lieferanten im Space. Die Verträge eines einzelnen Lieferanten findest du auch an diesem Lieferanten im Reiter **Verträge**.
+
+![Vertragsliste mit Fristen-Badges](./images/vertragsliste.png)
+
+In der Liste siehst du je Vertrag:
+
+- **Vertrag:** die Bezeichnung und darunter die Vertragsart.
+- **Lieferant:** der Vertragspartner.
+- **Status:** mit farbigem Punkt. Grün heißt aktiv mit unterschriebenem Exemplar, Orange heißt aktiv, aber das unterschriebene Exemplar fehlt noch.
+- **Laufzeit:** Beginn und Ende. Steht eine Frist in den nächsten 90 Tagen an oder ist sie schon vorbei, erscheint darunter ein Badge, etwa **Kündigungsfrist in 29 Tagen** oder **Endet in 8 Tagen**.
+- **Dokumente:** wie viele Dateien am Vertrag hängen.
+
+Über **Filter hinzufügen** grenzt du die Liste nach **Vertragsart**, **Status**, **Lieferant** oder **Laufzeitende** ein, zum Beispiel auf alle Verträge, die in 90 Tagen enden. Archivierte Verträge findest du im Reiter **Archiv**.
+
+## Vertrag anlegen
+
+1. Klicke oben rechts auf **Vertrag anlegen**. Am Lieferanten geht das auch im Reiter **Verträge**, dann ist der Lieferant schon ausgewählt.
+2. **Grunddaten:** Wähle den **Lieferanten** und die **Vertragsart**. Die **Bezeichnung** schlägt Kopexa aus der Vertragsart vor, du kannst sie anpassen. Die **Vertragsnummer** ist optional.
+
+   ![Dialog Vertrag anlegen, Schritt Grunddaten](./images/vertrag-anlegen.png)
+
+3. **Laufzeit:** Lege den **Status** fest (ohne Angabe ist der Vertrag ein **Entwurf**), das Datum der Unterschrift, **Beginn** und **Ende**. Lass das Ende leer, wenn der Vertrag unbefristet läuft. Trag hier auch die Kündigungsfristen und die automatische Verlängerung ein, damit Kopexa dich rechtzeitig erinnert.
+
+   ![Dialog Vertrag anlegen, Schritt Laufzeit](./images/vertrag-anlegen-laufzeit.png)
+
+4. **Kosten & Recht** und **Übersicht:** Kosten pro Jahr, Kostenmodell und anwendbares Recht sind optional. In der Übersicht prüfst du alles noch einmal.
+5. Klicke auf **Anlegen**. Schon nach Schritt 1 kannst du mit **Jetzt anlegen** abkürzen und den Rest später im Vertrag ergänzen.
+
+Pflicht sind nur Lieferant, Vertragsart und Bezeichnung. Das Ende darf nicht vor dem Beginn liegen.
+
+### Status
+
+| Status | Bedeutung |
+|--------|-----------|
+| **Entwurf** | Wird noch vorbereitet, nicht unterschrieben. |
+| **In Verhandlung** | Du verhandelst die Bedingungen noch mit dem Lieferanten. |
+| **Aktiv** | Unterschrieben und in Kraft. Nur aktive Verträge zählen für die Ampeln und die Fristen. |
+| **Gekündigt** | Gekündigt, läuft aus oder ist beendet. |
+| **Abgelaufen** | Die Laufzeit ist vorbei. Kopexa setzt diesen Status automatisch, wenn das Ende überschritten ist und der Vertrag sich nicht verlängert. |
+
+## Der Vertrag im Detail
+
+Nach dem Anlegen öffnet sich der Vertrag. Oben stehen der Status, eine anstehende Frist und die **verantwortliche Person**. Den Status änderst du direkt dort.
+
+![Kopfbereich eines Vertrags mit Status, Frist und Verantwortlicher Person](./images/vertrag-kopf.png)
+
+<Callout title="Verantwortliche Person zuweisen">
+Weise jedem Vertrag eine verantwortliche Person zu. Nur sie bekommt die Vertragsfristen im Wochenüberblick und die Erinnerungsmail vor der Kündigungsfrist.
+</Callout>
+
+Darunter liegen die Karten, die du jeweils über den Stift bearbeitest:
+
+- **Vertrag:** Vertragsart, Vertragsnummer, Unterschriftsdatum, Vertragsgefüge (eigenständig, Rahmenvertrag oder Folgevertrag) und Beschreibung.
+- **Dokumente:** das unterschriebene Exemplar, Anlagen und Nachträge (siehe unten).
+- **Laufzeit und Kündigung:** Beginn, Ende, beide Kündigungsfristen, automatische Verlängerung und die nächste Frist.
+- **Kosten und Recht:** Kosten pro Jahr, Kostenmodell, Währung und anwendbares Recht.
+- **Leistung, Daten & Exit:** optionale Angaben, etwa ob der Lieferant IKT-Dienstleistungen erbringt, wo die Daten liegen, wie abhängig du bist und ob es einen Exit-Plan gibt. Das hilft beim DORA-Informationsregister und bei der Exit-Planung.
+
+Rechts siehst du den Lieferanten mit Status, Kritikalität und Risiko sowie unter **Verknüpfungen** die **Maßnahmen**, die dieser Vertrag umsetzt, etwa eine Sicherheitsvereinbarung nach ISO 27001 A.5.20.
+
+## Unterschriebenes Exemplar hochladen
+
+Das unterschriebene Exemplar belegt den Vertrag, etwa gegenüber Prüfern. Solange es fehlt, zeigt die Karte **Dokumente** den Hinweis **Unterschrieben, Dokument fehlt**.
+
+![Dokumente-Karte ohne unterschriebenes Exemplar](./images/dokumente-fehlt.png)
+
+1. Klicke in der Karte **Dokumente** auf **Hochladen**.
+2. Zieh die Dateien in das Fenster oder wähle sie über **Dateien auswählen** aus. Erlaubt sind PDF, Word, Excel, OpenDocument, PNG und JPEG bis 25 MB je Datei.
+3. Wähle für jede Datei, was sie ist: **Unterschriebenes Exemplar**, **Anlage**, **Nachtrag** oder **Sonstiges**.
+4. Klicke auf **Dateien hochladen**.
+
+![Dialog Dokumente hochladen mit zwei Dateien](./images/dokumente-hochladen.png)
+
+Ist der Vertrag aktiv und das unterschriebene Exemplar hochgeladen, wechselt die Anzeige auf **Aktiv, Dokument liegt vor**.
+
+![Dokumente-Karte mit unterschriebenem Exemplar und Anlage](./images/dokumente-vorhanden.png)
+
+## Vertragsarten
+
+Kopexa bringt die üblichen Vertragsarten mit, vom Rahmenvertrag über den SaaS-Vertrag bis zum Auftragsverarbeitungsvertrag, den Standardvertragsklauseln und dem Auslagerungsvertrag nach DORA. Nennt ihr einen Vertrag anders, legst du eine eigene Vertragsart an:
+
+<Path items={[
+  { label: "Einstellungen", icon: "Settings" },
+  { label: "Datenschutz" },
+  { label: "Vertragsarten" },
+  { label: "Vertragsart anlegen", icon: "Plus", action: true },
+]} />
+
+![Eigene Vertragsart anlegen](./images/vertragsart-anlegen.png)
+
+Mit **Wird behandelt wie** legst du fest, wie Kopexa Verträge dieser Art auswertet. Wählst du dort zum Beispiel **Auftragsverarbeitungsvertrag (Art. 28 DSGVO)**, zählen deine Konzern-AVVs genauso für die AVV-Ampel wie die mitgelieferte Art. Diese Einstellung lässt sich später nicht mehr ändern. Eine eigene Vertragsart kannst du archivieren, wenn ihr sie nicht mehr nutzt.
+
+## Archivieren oder löschen
+
+Über **Aktionen** im Vertrag hast du zwei Möglichkeiten:
+
+- **Archivieren:** Der Vertrag verschwindet aus der Liste und zählt nicht mehr als gültiger Vertrag, zum Beispiel für den AVV. Du findest ihn im Reiter **Archiv** und kannst ihn jederzeit **wiederherstellen**.
+- **Löschen:** Der Vertrag und seine Dokumente werden gelöscht. Willst du ihn nur aus der Liste nehmen, archiviere ihn besser.
+
+## Weiter
+
+- [Fristen und Erinnerungen](./fristen.mdx): Kündigungsfrist, automatische Verlängerung und Erinnerungen
+- [AVV und Drittländer](./datenschutz.mdx): Ampel am Lieferanten und Absicherung von Drittlandübermittlungen

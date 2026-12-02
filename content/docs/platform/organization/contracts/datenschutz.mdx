@@ -1,0 +1,76 @@
+---
+title: AVV und Drittländer
+icon: ShieldCheck
+description: Die AVV-Ampel am Lieferanten und Standardvertragsklauseln je Drittland
+---
+
+Im Reiter **Datenverarbeitung** eines Lieferanten zeigt Kopexa, ob die Verträge für den Datenschutz vorliegen: der Auftragsverarbeitungsvertrag (AVV) und die Absicherung jedes Drittlands, in dem der Lieferant Daten verarbeitet. Beides liest Kopexa aus den [Verträgen](./index.mdx) des Lieferanten.
+
+<Path items={[
+  { label: "Organisation", icon: "PackageSearch" },
+  { label: "Lieferanten", icon: "Store" },
+  { label: "Lieferant auswählen", entity: true },
+  { label: "Datenverarbeitung" },
+]} />
+
+## Die Ampel
+
+| Farbe | Bedeutung | Was du tun solltest |
+|-------|-----------|---------------------|
+| **Rot** | Es gibt keinen aktiven Vertrag: keiner angelegt, noch nicht aktiv, gekündigt, abgelaufen oder archiviert. | Vertrag anlegen oder den Status auf **Aktiv** setzen. |
+| **Gelb** – „Unterschrieben, Dokument fehlt“ | Der Vertrag ist aktiv, aber das unterschriebene Exemplar ist nicht hochgeladen. | Das unterschriebene Exemplar am Vertrag hochladen. |
+| **Grün** – „Aktiv, Dokument liegt vor“ | Der Vertrag ist aktiv, und das unterschriebene Exemplar liegt vor. | Nichts, der Nachweis ist vollständig. |
+
+Ist ein aktiver Vertrag über sein Ende hinaus, zeigt die Ampel ebenfalls Rot mit dem Hinweis **Abgelaufen**.
+
+## Vertrag zur Auftragsverarbeitung
+
+Verarbeitet der Lieferant Daten in deinem Auftrag, brauchst du einen AVV nach Art. 28 DSGVO. Seid ihr gemeinsam verantwortlich, eine Vereinbarung nach Art. 26 DSGVO. Die Karte **Vertrag zur Auftragsverarbeitung** zeigt diesen Vertrag mit Ampel, Unterschriftsdatum, Ende und dem unterschriebenen Exemplar.
+
+![AVV-Karte mit grüner Ampel](./images/avv-karte.png)
+
+- **Kein Vertrag:** Klicke auf **Vertrag anlegen**. Kopexa schlägt die Vertragsart AVV vor, Lieferant ist schon gesetzt.
+- **Gelb:** Öffne den Vertrag und lade in der Karte **Dokumente** das unterschriebene Exemplar hoch.
+
+Für die Ampel zählen Verträge der Art **Auftragsverarbeitungsvertrag** und **Vereinbarung gemeinsame Verantwortlichkeit**, auch eigene Vertragsarten, die du so eingestellt hast (siehe [Vertragsarten](./index.mdx#vertragsarten)).
+
+<Callout title="Alte AVV-Angabe">
+Früher hast du am Lieferanten nur das Datum des AVV eingetragen. Kopexa hat daraus automatisch einen aktiven AVV-Vertrag ohne Dokument angelegt. Diese Lieferanten stehen deshalb zunächst auf **Gelb**, bis du das unterschriebene Exemplar hochlädst.
+</Callout>
+
+## Drittländer absichern
+
+In der Karte **Verarbeitungsorte** trägst du alle Länder ein, in denen der Lieferant oder seine Unterauftragsverarbeiter Daten speichern oder darauf zugreifen. Für Länder im EWR ist keine Absicherung nötig. Für jedes Drittland wählst du, wie die Übermittlung abgesichert ist (Art. 44–49 DSGVO):
+
+- **Angemessenheitsbeschluss** (Art. 45): Die EU erkennt das Datenschutzniveau des Landes an. Kein Vertrag nötig.
+- **Standardvertragsklauseln** (Art. 46): EU-Musterklauseln im Vertrag mit dem Lieferanten.
+- **Interne Datenschutzvorschriften** (Art. 47): genehmigte Regeln innerhalb eines Konzerns (BCR).
+- **Ausnahme nach Art. 49**: nur im Einzelfall, zum Beispiel Einwilligung oder Vertragserfüllung. Kein Vertrag nötig.
+
+Wählst du **Standardvertragsklauseln** oder **Interne Datenschutzvorschriften**, gehört ein Vertrag dazu. Bis er verknüpft ist, zeigt die Zeile eine rote Ampel mit **Vertrag verknüpfen**, und oben steht, wie viele Drittländer abgesichert sind.
+
+![Verarbeitungsorte mit einem Drittland ohne Vertrag](./images/drittland-vertrag-fehlt.png)
+
+So verknüpfst du den Vertrag:
+
+1. Klicke in der Zeile des Landes auf **Vertrag verknüpfen**.
+2. Wähle einen passenden Vertrag des Lieferanten aus. Angeboten werden nur Verträge der passenden Art (Standardvertragsklauseln oder BCR). Gibt es noch keinen, legst du über **Neuen Vertrag anlegen** einen an.
+
+   ![Auswahl des Vertrags für ein Drittland](./images/drittland-vertrag-waehlen.png)
+
+3. Die Ampel der Zeile zeigt nun den Zustand dieses Vertrags. Sind alle Drittländer abgesichert, steht oben **Alle Drittländer abgesichert**.
+
+![Alle Drittländer abgesichert](./images/drittland-abgesichert.png)
+
+Über das Notiz-Symbol hältst du je Land Details fest, etwa das SCC-Modul oder das Datum deines Transfer Impact Assessments. Solange ein Drittland auf einen Vertrag verweist, lässt sich dessen Vertragsart nicht ändern.
+
+## FAQ
+
+<Accordions type="single">
+  <Accordion title="Der AVV ist hochgeladen, die Ampel bleibt gelb.">
+    Prüfe, ob die Datei beim Hochladen als **Unterschriebenes Exemplar** gekennzeichnet wurde. Als Anlage oder Nachtrag zählt sie nicht.
+  </Accordion>
+  <Accordion title="Die Ampel ist plötzlich rot.">
+    Der Vertrag ist abgelaufen, gekündigt oder archiviert worden. Lege einen neuen Vertrag an oder aktualisiere Status und Ende des bestehenden.
+  </Accordion>
+</Accordions>

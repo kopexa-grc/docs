@@ -1,0 +1,141 @@
+---
+title: Datenschutz-Folgenabschätzung (DSFA)
+icon: Scale
+description: Eine DSFA nach Art. 35 DSGVO durchführen, im Vier-Augen-Prinzip freigeben, versionieren und überprüfen
+---
+
+Die **Datenschutz-Folgenabschätzung (DSFA)** nach Art. 35 DSGVO (in der Schweiz Art. 22 DSG) bewertet die Risiken einer Verarbeitung für die betroffenen Personen und legt Maßnahmen dagegen fest. In Kopexa entsteht eine DSFA aus einer [Schwellenwertanalyse](./schwellenwertanalyse.mdx) mit dem Ergebnis **DSFA erforderlich**.
+
+## Übersicht
+
+<Path items={[
+  { label: "Datenschutz", icon: "Lock" },
+  { label: "Folgenabschätzung" },
+  { label: "DSFA" },
+]} />
+
+![Liste der Datenschutz-Folgenabschätzungen](./images/dsfa-liste.png)
+
+Je DSFA siehst du den **Status** und das **höchste Restrisiko**:
+
+| Status | Bedeutung |
+|--------|-----------|
+| **Entwurf** | Wird bearbeitet. |
+| **In Freigabe** | Eingereicht, die freigebende Person prüft. Darunter steht, bei wem sie liegt. |
+| **Freigegeben** | Gültige Fassung. Darunter steht die nächste Prüfung. |
+| **Ersetzt** | Eine neuere Fassung wurde freigegeben. |
+
+Arbeitet jemand schon an der nächsten Fassung, steht daneben zum Beispiel **Fassung 2 in Arbeit**. Mit **Filter hinzufügen** findest du etwa alle DSFAs mit fälliger Überprüfung oder offener Konsultation.
+
+## DSFA mit dem Assistenten erstellen
+
+Der DSFA-Assistent führt dich in fünf Abschnitten durch die Angaben nach Art. 35 Abs. 7 DSGVO. Die Leiste oben zeigt, wie weit jeder Abschnitt ist. Ein Klick auf einen Abschnitt springt direkt dorthin.
+
+![Fortschrittsleiste des DSFA-Assistenten](./images/dsfa-assistent-fortschritt.png)
+
+1. **Beschreibung:** Name, systematische Beschreibung der Verarbeitung, Zwecke sowie Umfang, Kontext und Systeme. Rechts siehst du, was die Verarbeitungstätigkeit schon weiß.
+2. **Notwendigkeit:** Für jeden Grundsatz (Rechtmäßigkeit, Zweckbindung, Datenminimierung, Richtigkeit, Speicherbegrenzung, Information der Betroffenen und weitere) gibst du an, ob er erfüllt ist. Ist er nicht erfüllt, nennst du den Grund und die geplante Abhilfe.
+3. **Risiken & Maßnahmen:** siehe unten.
+4. **Bewertung & DSB:** Gesamtbewertung des Restrisikos, der Standpunkt der betroffenen Personen (oder warum du ihn nicht eingeholt hast) und die Stellungnahme des Datenschutzbeauftragten.
+5. **Abschluss:** vorherige Konsultation, Nachweise und Freigabe.
+
+### Risiken und Maßnahmen
+
+Die Risiken einer DSFA sind Risiken aus deinem [Risikoregister](../compliance/risks/index.mdx). Du legst sie im Assistenten über **+ Risiko** neu an oder verknüpfst bestehende über **Verknüpfen**. Im Register sind sie dann als **Risiko für Betroffene** gekennzeichnet.
+
+![Kennzeichen Risiko für Betroffene im Risikoregister](./images/risiko-fuer-betroffene.png)
+
+Für jedes Risiko ordnest du in zwei Matrizen ein, wie hoch es **vor Maßnahmen** ist und welches **Restrisiko** bleibt. Rechts stehen die Maßnahmen, die dem Risiko zugeordnet sind. Ihren Umsetzungsstand pflegst du wie gewohnt an der Maßnahme.
+
+![Arbeitsbereich Risiken und Maßnahmen im DSFA-Assistenten](./images/dsfa-assistent-risiken.png)
+
+Unter den Matrizen zeigt Kopexa, ob ein Restrisiko hoch ist. Ist mindestens ein Restrisiko **hoch** oder **kritisch**, ist eine **vorherige Konsultation** der Aufsichtsbehörde nötig (Art. 36 DSGVO, in der Schweiz Art. 23 DSG beim EDÖB).
+
+### Stellungnahme des Datenschutzbeauftragten
+
+Der Datenschutzbeauftragte (DSB) berät, die Entscheidung trifft der Verantwortliche. Seine Empfehlung hältst du mit Datum fest:
+
+- **Unbedenklich**
+- **Nur mit Maßnahmen**
+- **Nicht empfohlen**: Wer die DSFA trotzdem freigibt, muss schriftlich begründen, warum.
+
+In der Schweiz kannst du festhalten, dass der Datenschutzberater konsultiert wurde. Dann entfällt die Konsultation beim EDÖB.
+
+### Abschluss und Einreichen
+
+Der Abschnitt **Abschluss** listet alle offenen Punkte je Abschnitt. Über **Weiter** springst du direkt zur Stelle, an der etwas fehlt.
+
+![Offene Punkte vor dem Einreichen](./images/dsfa-assistent-offen.png)
+
+Darunter folgen drei Karten:
+
+![Abschluss mit Konsultation, Nachweisen und Freigabe](./images/dsfa-assistent-abschluss.png)
+
+1. **Vorherige Konsultation:** Kopexa sagt dir, ob sie nötig ist. Du kannst sie auch festhalten, wenn sie nicht nötig ist, mit Status und Behörde.
+2. **Nachweise:** Hänge Dokumente an, die die Bewertung belegen, etwa die Stellungnahme des DSB oder das Schreiben an die Aufsichtsbehörde. Kopexa merkt sich die Fassung des Dokuments zum Zeitpunkt des Anhängens.
+3. **Freigabe:** Wähle die Person, die die DSFA freigibt, und klicke auf **Zur Freigabe einreichen**. Das geht erst, wenn nichts mehr fehlt.
+
+## Freigabe im Vier-Augen-Prinzip
+
+Mit dem Einreichen wird die Fassung **In Freigabe** und lässt sich nicht mehr bearbeiten. Die freigebende Person sieht oben drei Aktionen:
+
+![DSFA in Freigabe mit Hinweis auf fehlende Punkte](./images/dsfa-in-freigabe.png)
+
+- **Freigeben:** Die Fassung wird gültig. Rät der DSB ab, ist eine schriftliche Begründung Pflicht. Bei „Nur mit Maßnahmen“ kannst du festhalten, wie die Maßnahmen umgesetzt werden.
+- **Ablehnen:** Die DSFA geht mit deinem Kommentar als Entwurf zurück.
+- **Zurückziehen:** Die einreichende Person holt die Fassung selbst zurück in den Entwurf.
+
+Fehlt noch etwas, zeigt Kopexa **Es fehlen noch Punkte**, und **Freigeben** bleibt gesperrt, bis die Fassung zurück im Entwurf ergänzt wurde.
+
+Ist in den [Einstellungen](./index.mdx#einstellungen-für-die-dsfa) die Selbstfreigabe aus, darf die einreichende Person die DSFA nicht selbst freigeben.
+
+## Die freigegebene DSFA
+
+Die Detailseite fasst die gültige Fassung zusammen. Oben stehen Status, höchstes Restrisiko, ob eine vorherige Konsultation nötig ist, und die Empfehlung des DSB.
+
+![Kopf einer freigegebenen DSFA](./images/dsfa-kopf.png)
+
+Darunter folgen Gesamtbewertung, systematische Beschreibung, Notwendigkeit, die Risiken mit Bewertung vor Maßnahmen und Restrisiko, die Stellungnahme des DSB und die Konsultation.
+
+![Risiken und Maßnahmen einer DSFA](./images/dsfa-risiken.png)
+
+![Stellungnahme des DSB und vorherige Konsultation](./images/dsfa-dsb-konsultation.png)
+
+In der Seitenleiste siehst du Verantwortliche, DSB, wer wann freigegeben hat, die **Überprüfung** und die **Fassungen**.
+
+![Seitenleiste mit Details, Überprüfung und Fassungen](./images/dsfa-seitenleiste.png)
+
+## Fassungen
+
+Eine freigegebene DSFA lässt sich nicht mehr ändern. Ändert sich etwas, legst du über **Neue Fassung** eine neue Fassung an. Kopexa übernimmt Inhalte, Verarbeitungstätigkeiten, Risiken und angehängte Dokumente. Die bisherige Fassung bleibt gültig, bis die neue freigegeben ist, und wird dann **Ersetzt**. Frühere Fassungen öffnest du schreibgeschützt über die Karte **Fassungen**.
+
+Über das Drucksymbol speicherst du die DSFA als PDF.
+
+## Überprüfung und Änderungen an Risiken
+
+Eine DSFA muss regelmäßig überprüft werden (Art. 35 Abs. 11 DSGVO). Die Überprüfung beginnt mit der ersten Freigabe. Rhythmus (Standard: jährlich) und prüfende Personen legst du in der Karte **Überprüfung** fest. Ist die Selbstfreigabe ausgeschaltet, kann die verantwortliche Person die DSFA nicht selbst prüfen, und niemand kann sich selbst als prüfende Person eintragen.
+
+### „Überprüfung fällig“, wenn sich ein Risiko ändert
+
+Die verknüpften Risiken bleiben im Risikoregister frei bearbeitbar. Die Freigabe hält aber fest, wie sie zum Zeitpunkt der Freigabe aussahen. Ändert sich danach die Bewertung, das Restrisiko, die Behandlung oder eine Maßnahme eines verknüpften Risikos, zeigt die DSFA einen Hinweis:
+
+![Hinweis: 1 Risiko seit der Freigabe geändert](./images/dsfa-geaendert-banner.png)
+
+Steigt das Restrisiko eines verknüpften Risikos auf **hoch** oder **kritisch**, wird die Überprüfung außerdem sofort fällig, spätestens in 30 Tagen. In der Karte **Überprüfung** steht dann **Prüfung fällig**, ausgelöst durch ein Ereignis.
+
+![Überprüfung fällig, Freigabe erst mit neuer Fassung](./images/dsfa-pruefung-faellig.png)
+
+In der Risikotabelle ist das geänderte Risiko mit **geändert** markiert. Über **Prüfen** vergleichst du den Stand bei Freigabe mit dem aktuellen:
+
+![Geändertes Risiko in der Risikotabelle](./images/dsfa-risiken-geaendert.png)
+
+- **Unkritische Änderung**, zum Beispiel weil eine Maßnahme dazukam oder umgesetzt wurde: Bestätige sie mit einer Begründung. Die Fassung zeigt danach den bestätigten Stand. Wer das Risiko zuletzt geändert hat, kann die Änderung nach dem Vier-Augen-Prinzip nicht selbst bestätigen.
+- **Das Risiko ist gestiegen** oder das Restrisiko ist jetzt hoch: Dann ist eine **neue Fassung** nötig, weil eine vorherige Konsultation fällig werden kann.
+
+![Änderung am Risiko prüfen: neue Fassung nötig](./images/dsfa-aenderung-pruefen.png)
+
+Solange eine Änderung offen ist, lässt sich die Überprüfung nicht freigeben. Sie schließt sich, sobald jede Änderung bestätigt oder eine neue Fassung freigegeben ist.
+
+Auch eine wesentliche Änderung an der Verarbeitungstätigkeit selbst, etwa neue Rechtsgrundlagen, Personengruppen, Empfänger, Lieferanten oder Systeme, macht die Überprüfung fällig. Diesen Auslöser kannst du in der Karte **Überprüfung** unter **Weitere Auslöser** abschalten.
+
+Fällige Überprüfungen erscheinen bei den prüfenden Personen unter **Meine Reviews** und im Wochenüberblick.

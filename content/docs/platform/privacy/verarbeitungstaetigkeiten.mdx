@@ -1,0 +1,71 @@
+---
+title: Verarbeitungstätigkeiten (Art. 30)
+icon: ClipboardList
+description: Die Angaben des Verarbeitungsverzeichnisses nach Art. 30 DSGVO in Kopexa pflegen
+---
+
+Eine **Verarbeitungstätigkeit** beschreibt, welche personenbezogenen Daten du wofür verarbeitest. Zusammen bilden sie dein Verzeichnis von Verarbeitungstätigkeiten (VVT) nach Art. 30 DSGVO.
+
+<Path items={[
+  { label: "Datenschutz", icon: "Lock" },
+  { label: "Verarbeitungstätigkeiten" },
+  { label: "Verarbeitungstätigkeit auswählen", entity: true },
+]} />
+
+## Neue Verarbeitungstätigkeit aus einer Vorlage
+
+Über **Verarbeitungstätigkeit anlegen** öffnet sich ein Assistent, der dich von Name und Zweck über Betroffene, Rechtsgrundlagen und Empfänger bis zum Schritt **Prüfen** führt. Schon beim Tippen des Namens schlägt Kopexa passende **Vorlagen** vor, zum Beispiel „Lohn- und Gehaltsabrechnung“ oder „Videoüberwachung“. Wählst du eine, sind Zweck, betroffene Personen, Rechtsgrundlagen und Empfänger vorausgefüllt. Du prüfst sie in den nächsten Schritten, entfernst, was bei euch nicht zutrifft, und ergänzt, was fehlt.
+
+Im Schritt **Prüfen** zeigt der Assistent außerdem, ob für diese Art von Verarbeitung voraussichtlich eine DSFA nötig ist. Kopexa legt dazu eine Schwellenwertanalyse als Entwurf mit den Antworten der Vorlage an, die du danach prüfst und abschließt.
+
+## Die Angaben im Reiter „Zweck & Rechtsgrundlage“
+
+Der erste Reiter einer Verarbeitungstätigkeit enthält die Pflichtangaben nach Art. 30 Abs. 1 DSGVO. Fehlt etwas, zeigt Kopexa einen gelben Hinweis direkt an der Stelle.
+
+![Rechtsgrundlagen und betroffene Personen mit Hinweisen](./images/vvt-rechtsgrundlage-betroffene.png)
+
+### Zweck und Umfang
+
+Beschreibe in wenigen Sätzen, wozu die Daten verarbeitet werden und in welchem Umfang.
+
+### Rechtsgrundlage und Begründung
+
+Jede Rechtsgrundlage ist eine eigene Zeile mit **Begründung** und optionalem Normzitat. Fehlt die Begründung, steht dort **Begründung fehlt – jetzt ergänzen**.
+
+Beruht die Verarbeitung auf einer **Einwilligung**, schaltest du das an der jeweiligen Rechtsgrundlage ein (**Beruht auf Einwilligung**) und beschreibst in der Begründung, wie du die Einwilligung einholst, dokumentierst und wie man sie widerruft. Die Rechtsgrundlage bekommt dann das Kennzeichen **Einwilligung**.
+
+### Betroffene Personen
+
+Hier wählst du die Kategorien betroffener Personen (Art. 30 Abs. 1 lit. c DSGVO) direkt an der Verarbeitungstätigkeit, etwa Beschäftigte, Bewerber oder Besucher. Kopexa schlägt Personengruppen aus den verknüpften Informationswerten vor. Fügst du eine Gruppe von Hand hinzu, erinnert dich ein Hinweis, die passenden Daten zu verknüpfen.
+
+Über **…** und **Bearbeiten** hältst du je Personengruppe fest, was die Datenschutzhinweise nach Art. 13 DSGVO sagen müssen:
+
+![Personengruppe bearbeiten: Bereitstellung und Datenschutzhinweise](./images/vvt-betroffene-bearbeiten.png)
+
+- **Bereitstellung der Daten:** ob sie gesetzlich oder vertraglich vorgeschrieben ist, ob die Personen zur Angabe verpflichtet sind und welche Folgen es hat, wenn sie die Daten nicht angeben.
+- **Datenschutzhinweise:** auf welchem Weg diese Personen sie erhalten, etwa per E-Mail, über einen Link auf der Website, mit dem Vertrag oder auf anderem Weg, plus Details wie Link oder Stand.
+
+Personengruppen, die du in den Einstellungen unter **Betroffene Parteien** als **schutzbedürftig** markiert hast (in neuen Spaces zum Beispiel Beschäftigte und Bewerber), zeigt Kopexa mit diesem Kennzeichen an. Die Schwellenwertanalyse schlägt dann das Kriterium „schutzbedürftige Personen“ vor.
+
+### Empfänger, Lieferanten und Rollen
+
+![Karten Empfänger sowie Lieferanten und Rollen](./images/vvt-empfaenger-lieferanten.png)
+
+- **Empfänger:** Kategorien von Empfängern und Übermittlungen in Drittländer (Art. 30 Abs. 1 lit. d und e DSGVO). Für jeden Empfänger gibst du an, wohin die Daten gehen und, bei einem Drittland, wie die Übermittlung abgesichert ist. Kopexa schlägt Empfängerkategorien aus deinen Lieferanten vor. Die Kategorien selbst pflegst du unter **Einstellungen → Empfängerkategorien**.
+- **Lieferanten und Rollen:** Welche Lieferanten die Daten erhalten und in welcher Rolle: als **Auftragsverarbeiter**, **gemeinsam Verantwortlicher** oder eigenständiger Verantwortlicher (Art. 26, 28 und 30 DSGVO). Ob mit einem Auftragsverarbeiter ein gültiger AVV besteht, siehst du am Lieferanten (siehe [AVV und Drittländer](../organization/contracts/datenschutz.mdx)).
+
+Weiter unten folgen die **Datenschutzmaßnahmen** (zum Beispiel Privacy by Design nach Art. 25 DSGVO). Die technischen und organisatorischen Maßnahmen verknüpfst du im Reiter **Maßnahmen**.
+
+## Der Reiter „DSFA“
+
+Im Reiter **DSFA** siehst du das Ergebnis der [Schwellenwertanalyse](./schwellenwertanalyse.mdx) und die dazugehörige [DSFA](./dsfa.mdx).
+
+![Reiter DSFA mit abgeschlossener Schwellenwertanalyse und freigegebener DSFA](./images/vvt-dsfa-reiter.png)
+
+Die Karte **Schwellenwertanalyse** enthält drei Werte, die die Analyse für die Verarbeitungstätigkeit festlegt: **DSFA erforderlich**, **Kinder betroffen** und **Automatisierte Entscheidung (Art. 22 DSGVO)**. Unter jedem Wert steht, woher er kommt, etwa „aus Schwellenwertanalyse DPS-… (Fassung 1)“. Über den Stift änderst du einen Wert von Hand. Kopexa vermerkt das und zeigt daneben, was die Analyse sagt. Mit **Zurücksetzen** übernimmst du wieder den Wert der Analyse.
+
+Darunter steht die Karte **Folgenabschätzung** mit Status, höchstem Restrisiko, freigebender Person und nächster Überprüfung. Gibt es noch keine DSFA, startest du sie aus einer abgeschlossenen Schwellenwertanalyse.
+
+<Callout title="Änderungen an der Verarbeitung">
+Ist für die Verarbeitungstätigkeit eine DSFA freigegeben, wird deren Überprüfung bei einer wesentlichen Änderung fällig. Dieser Auslöser ist bei neuen DSFAs eingeschaltet und lässt sich in der Überprüfung unter **Weitere Auslöser** abschalten. Wesentlich sind zum Beispiel neue Rechtsgrundlagen, Personengruppen, Empfänger, Lieferanten oder Systeme. Mehr dazu unter [Überprüfung](./dsfa.mdx#überprüfung-und-änderungen-an-risiken).
+</Callout>

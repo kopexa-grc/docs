@@ -4,6 +4,7 @@
 	"pages": [
 		"people",
 		"vendors",
+		"contracts",
 		"processes",
 		"assets",
 		"domains"
