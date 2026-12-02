@@ -1,0 +1,86 @@
+---
+title: Fristen und Erinnerungen
+icon: BellRing
+description: Kündigungsfristen, automatische Verlängerung und Ablauf von Verträgen, und wie Kopexa dich erinnert
+---
+
+Damit dir keine Kündigungsfrist durchrutscht, rechnet Kopexa für jeden aktiven Vertrag die nächste Frist aus und erinnert die verantwortliche Person rechtzeitig.
+
+## Was du am Vertrag einträgst
+
+In der Karte **Laufzeit und Kündigung** (oder schon beim Anlegen im Schritt **Laufzeit**):
+
+| Feld | Wofür |
+|------|-------|
+| **Beginn** und **Ende** | Die Laufzeit. Ohne Ende ist der Vertrag unbefristet und hat keine Fristen. |
+| **Deine Kündigungsfrist (Tage)** | Wie viele Tage vor dem Ende du spätestens kündigen musst. Daraus berechnet Kopexa den letzten Tag für deine Kündigung. |
+| **Kündigungsfrist des Lieferanten (Tage)** | Zur Dokumentation, für Erinnerungen wird sie nicht genutzt. |
+| **Verlängert sich automatisch** | Ob der Vertrag ohne Kündigung weiterläuft. |
+| **Verlängerung um (Monate)** | Um wie viele Monate er sich dann verlängert. |
+
+![Karte Laufzeit und Kündigung mit nächster Frist](./images/laufzeit-kuendigung.png)
+
+Unter **Nächste Frist** siehst du, was als Nächstes ansteht:
+
+- **Kündigungsfrist in … Tagen**: der letzte Tag, an dem du noch kündigen kannst (Ende minus deine Kündigungsfrist).
+- **Verlängert sich automatisch um … Monate**: Die Kündigungsfrist ist vorbei, der Vertrag verlängert sich zum Ende.
+- **Endet in … Tagen** oder **Seit … Tagen abgelaufen**: bei Verträgen ohne automatische Verlängerung.
+
+Fristen gibt es nur für **aktive**, nicht archivierte Verträge mit einem Ende. Ein Vertrag, der heute endet, läuft heute noch. In der Vertragsliste erscheint das Badge, sobald die Frist in den nächsten 90 Tagen liegt oder schon vorbei ist.
+
+## Wie Kopexa erinnert
+
+### Wochenüberblick
+
+Die verantwortliche Person eines Vertrags bekommt in ihrem wöchentlichen Überblick den Abschnitt **Vertragsfristen**. Dort stehen die Kündigungsfristen und Vertragsenden ihrer aktiven Verträge, die innerhalb des Vorlaufs liegen (Standard: 30 Tage), die nächste zuerst und mit Link zum Vertrag. Fristen, die schon vorbei sind, stehen dort nicht mehr.
+
+### Eine Mail vor der Kündigungsfrist
+
+Zusätzlich bekommt die verantwortliche Person **genau eine Mail**, sobald die Kündigungsfrist eines Vertrags 7 Tage oder weniger entfernt ist. Die Mail kommt in ihrer Sprache und nur einmal je Frist, auch wenn Kopexa täglich prüft.
+
+Damit die Mail verschickt wird, braucht der Vertrag:
+
+- den Status **Aktiv**,
+- ein **Ende** und **deine Kündigungsfrist**,
+- eine **verantwortliche Person**, die Mitglied des Space ist.
+
+Für das Vertragsende selbst gibt es keine eigene Mail, es steht im Wochenüberblick. Verschiebst du das Ende oder änderst die Kündigungsfrist, ist das eine neue Frist, und es kommt wieder genau eine Mail.
+
+## Automatische Verlängerung und Ablauf
+
+Kopexa prüft jeden Tag die aktiven Verträge, deren Ende überschritten ist:
+
+- **Verlängert sich automatisch, mit Verlängerungszeitraum:** Kopexa schiebt das Ende um den Zeitraum weiter, bis es wieder in der Zukunft liegt. Ein Monatsende bleibt ein Monatsende. Danach beginnen die Fristen von vorn.
+- **Verlängert sich automatisch, ohne Zeitraum:** Kopexa ändert nichts, weil weder Verlängern noch Ablaufen sicher richtig wäre. Trag den Zeitraum nach.
+- **Ohne automatische Verlängerung:** Der Vertrag bekommt den Status **Abgelaufen**. Ein abgelaufener AVV zählt nicht mehr als gültiger Vertrag, die [AVV-Ampel](./datenschutz.mdx) springt auf Rot.
+
+## Vorlauf einstellen
+
+Wie früh Fristen im Wochenüberblick auftauchen, legst du je Space fest:
+
+<Path items={[
+  { label: "Einstellungen", icon: "Settings" },
+  { label: "Space-Einstellungen" },
+  { label: "Allgemein" },
+  { label: "Verträge" },
+]} />
+
+![Einstellung Vorlauf für Vertragsfristen](./images/einstellung-vorlauf.png)
+
+- **Standard:** 30 Tage.
+- Erlaubt sind 0 bis 365 Tage.
+- **0** schaltet die Vertragserinnerungen im Space ganz aus, den Abschnitt im Wochenüberblick **und** die Mail vor der Kündigungsfrist.
+
+## FAQ
+
+<Accordions type="single">
+  <Accordion title="Ich bekomme keine Erinnerung zu einem Vertrag.">
+    Prüfe, ob der Vertrag **Aktiv** und nicht archiviert ist, ob ein **Ende** und **deine Kündigungsfrist** eingetragen sind und ob du als **verantwortliche Person** eingetragen bist. Steht der Vorlauf in den Space-Einstellungen auf 0, sind Erinnerungen ausgeschaltet.
+  </Accordion>
+  <Accordion title="Warum steht der Vertrag auf „Abgelaufen“?">
+    Das Ende war überschritten, und der Vertrag verlängert sich nicht automatisch. Wurde er verlängert, trag das neue Ende ein und setz den Status wieder auf **Aktiv**.
+  </Accordion>
+  <Accordion title="Bekommen auch andere Personen die Mail?">
+    Nein. Die Mail und der Abschnitt im Wochenüberblick gehen nur an die verantwortliche Person des Vertrags.
+  </Accordion>
+</Accordions>

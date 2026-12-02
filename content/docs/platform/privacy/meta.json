@@ -1,0 +1,9 @@
+{
+	"title": "Datenschutz",
+	"icon": "Lock",
+	"pages": [
+		"verarbeitungstaetigkeiten",
+		"schwellenwertanalyse",
+		"dsfa"
+	]
+}

@@ -1,0 +1,120 @@
+---
+title: Schwellenwertanalyse
+icon: ListChecks
+description: Je Verarbeitungstätigkeit prüfen und belegen, ob eine Datenschutz-Folgenabschätzung nötig ist
+---
+
+Mit der **Schwellenwertanalyse** (auch DSFA-Vorprüfung) klärst du für eine Verarbeitungstätigkeit, ob eine Datenschutz-Folgenabschätzung nötig ist. Kopexa fragt die Kriterien der europäischen Datenschutzbehörden und die Muss-Liste deiner Aufsichtsbehörde ab, berechnet das Ergebnis und hält fest, warum es so ausgefallen ist. Damit ist auch belegt, wenn **keine** DSFA nötig ist (Rechenschaftspflicht nach Art. 5 Abs. 2 DSGVO).
+
+## Übersicht
+
+<Path items={[
+  { label: "Datenschutz", icon: "Lock" },
+  { label: "Folgenabschätzung" },
+  { label: "Schwellenwertanalyse" },
+]} />
+
+![Liste der Schwellenwertanalysen je Verarbeitungstätigkeit](./images/schwellenwertanalysen-liste.png)
+
+Die Liste zeigt jede Verarbeitungstätigkeit mit dem Stand ihrer Analyse:
+
+- **Schwellenwertanalyse fehlt:** Starte sie über **Schwellenwertanalyse starten**.
+- **Analyse in Arbeit:** Ein Entwurf liegt vor. Mit **Analyse fortsetzen** machst du weiter.
+- **DSFA erforderlich**, **Keine DSFA erforderlich** oder **Durch bestehende DSFA abgedeckt:** Die Analyse ist abgeschlossen, mit Datum und Person. **Analyse ansehen** öffnet sie schreibgeschützt.
+
+Du kannst die Analyse auch an der Verarbeitungstätigkeit im Reiter **DSFA** starten.
+
+## So läuft die Analyse
+
+Die Analyse ist ein durchgehender Fragebogen. Oben zeigt eine Leiste deinen Fortschritt über die Abschnitte **Kriterien**, **Listen**, **Ausnahmen** und **Ergebnis**. Alles wird automatisch gespeichert, du kannst jederzeit unterbrechen.
+
+![Fortschrittsleiste der Schwellenwertanalyse](./images/swa-fortschritt.png)
+
+### 1. Kriterien
+
+Zuerst beantwortest du neun Fragen. Sie entsprechen den neun Kriterien aus den Leitlinien der europäischen Datenschutzbehörden (WP 248 rev.01), zum Beispiel Bewertung oder Scoring, systematische Überwachung, sensible Daten, große Datenmengen oder schutzbedürftige Personen. Jede Frage erklärt mit einem Beispiel, was gemeint ist.
+
+![Eine Kriterienfrage mit den Antworten Ja, Nein und Unsicher](./images/swa-frage.png)
+
+- Antworte mit **Ja**, **Nein** oder **Unsicher**. Mit der Tastatur geht das über **J**, **N** und **U**, mit den Pfeiltasten blätterst du, **Enter** geht weiter.
+- In der **Notiz** hältst du kurz fest, warum ein Kriterium zutrifft oder nicht. Das hilft später bei der Prüfung.
+- Manche Antworten schlägt Kopexa aus der Verarbeitungstätigkeit vor, etwa schutzbedürftige Personen. Vorschläge werden erst gespeichert, wenn du sie bestätigst.
+- Trifft **schutzbedürftige Personen** zu, fragt Kopexa gleich nach, ob auch **Kinder** betroffen sind.
+
+Rechts siehst du, was die Verarbeitungstätigkeit schon weiß (Rechtsgrundlagen, Betroffene, Empfänger, Assets, Aufbewahrung), und unter **Bisher** den aktuellen Zwischenstand.
+
+![Seitenleiste mit Angaben der Verarbeitungstätigkeit und Zwischenstand](./images/swa-seitenleiste.png)
+
+### 2. Listen der Aufsichtsbehörde
+
+Treffen **zwei oder mehr Kriterien** zu, ist eine DSFA in der Regel nötig, und Kopexa überspringt diesen Abschnitt.
+
+Trifft höchstens ein Kriterium zu, prüfst du die **Muss-Liste** der Aufsichtsbehörde. Statt jeden Listeneintrag einzeln abzufragen, stellt Kopexa wenige verständliche Fragen, die mehrere Einträge zusammenfassen. Antwortest du mit **Ja**, wählst du anschließend die zutreffenden Fälle aus. Über **Ganze Muss-Liste ansehen** liest du den Wortlaut der Behörde nach.
+
+![Frage aus der Muss-Liste](./images/swa-muss-liste.png)
+
+Welche Liste vorausgewählt ist, hängt vom Land des Space ab (siehe [Einstellungen](./index.mdx#einstellungen-für-die-dsfa)):
+
+- **Deutschland:** Muss-Liste der Datenschutzkonferenz (DSK) für den nicht-öffentlichen Bereich.
+- **Österreich:** Muss-Liste nach der DSFA-V und zusätzlich die **Ausnahmeliste** nach der DSFA-AV. Ein Eintrag der Ausnahmeliste greift nur, wenn du **jede** seiner Voraussetzungen bestätigst.
+- **Schweiz:** die Fälle nach Art. 22 Abs. 2 DSG. Die Regel „ab zwei Kriterien“ ist in der Schweiz nur eine Orientierung. Maßgeblich ist, ob die Bearbeitung voraussichtlich ein hohes Risiko mit sich bringt.
+
+### 3. Ausnahmen
+
+Zum Schluss fragt Kopexa, ob eine gesetzliche Ausnahme greift. Hake eine Ausnahme nur an, wenn sie sicher zutrifft, und begründe sie kurz. Sonst wählst du **Keine Ausnahme greift**.
+
+![Abschnitt Ausnahmen](./images/swa-ausnahmen.png)
+
+- **Es gibt bereits eine DSFA für eine vergleichbare Verarbeitung:** Du wählst die bestehende DSFA aus, die diese Verarbeitung mit abdeckt.
+- **Vorabkontrolle vor dem 25.05.2018:** nur, wenn sich die Verarbeitung seitdem nicht geändert hat. Nenne Aktenzeichen oder Dokument.
+- **Der Gesetzgeber hat die DSFA bereits durchgeführt** (Art. 35 Abs. 10 DSGVO): Bestätige jede Voraussetzung und nenne die Rechtsvorschrift.
+
+In der Schweiz und in Österreich bietet Kopexa die dort passenden Ausnahmen an.
+
+### 4. Ergebnis
+
+Kopexa zeigt das Ergebnis mit Begründung. Unter **Darum** steht, welche Kriterien, Listeneinträge oder Ausnahmen den Ausschlag gegeben haben, und welche Rechtsgrundlage gilt.
+
+![Ergebnis: Für diese Verarbeitung ist eine DSFA nötig](./images/swa-ergebnis.png)
+
+| Ergebnis | Wann |
+|----------|------|
+| **DSFA erforderlich** | Ein Eintrag der Muss-Liste trifft zu, oder mindestens zwei Kriterien treffen zu. |
+| **Keine DSFA erforderlich** | Eine Ausnahme oder ein Eintrag der Ausnahmeliste greift, oder weder Kriterien noch Listeneinträge treffen ausreichend zu. |
+| **Durch bestehende DSFA abgedeckt** | Eine DSFA für eine vergleichbare Verarbeitung deckt diese mit ab. |
+| **Ergebnis unklar** | Mindestens ein Kriterium ist **Unsicher**. Kläre es oder lege das Ergebnis selbst fest. Mit „unklar“ lässt sich die Analyse nicht abschließen. |
+
+Über **Ergebnis anpassen** kannst du vom berechneten Ergebnis abweichen. Dann ist eine **Begründung** Pflicht.
+
+![Ergebnis anpassen](./images/swa-ergebnis-anpassen.png)
+
+<Callout title="Muss-Listen sind verbindlich">
+Trifft ein Eintrag der Muss-Liste zu, kannst du das Ergebnis nicht auf **Keine DSFA erforderlich** ändern, auch nicht mit Begründung. Trifft der Eintrag in Wirklichkeit nicht zu, korrigiere deine Antwort bei der Muss-Liste.
+</Callout>
+
+Schließ die Analyse mit **Abschließen** ab. Ist eine DSFA nötig, heißt der Knopf **Abschließen und DSFA starten** und legt die DSFA gleich an.
+
+### Ein Kriterium trifft zu – was nun?
+
+Die Regel aus den Leitlinien der europäischen Datenschutzbehörden (WP 248 rev.01) lautet: Ab **zwei** zutreffenden Kriterien ist in der Regel eine DSFA nötig. Die Leitlinien sagen aber auch, dass im Einzelfall schon **ein** Kriterium eine DSFA erfordern kann. Kopexa behandelt diesen Fall deshalb so:
+
+| Zutreffende Kriterien | Ergebnis | Begründung |
+|-----------------------|----------|------------|
+| keines | **Keine DSFA erforderlich** | nicht nötig, deine Antworten und Notizen belegen das Ergebnis |
+| genau eines | **Keine DSFA erforderlich** | **Pflicht** |
+| zwei oder mehr | **DSFA erforderlich** | nur, wenn du vom Ergebnis abweichst |
+
+Das gilt, solange kein Eintrag der Muss-Liste zutrifft und keine Ausnahme greift.
+
+Trifft genau ein Kriterium zu, zeigt das Ergebnis ein Feld **Begründung**. Solange es leer ist, steht dort der offene Punkt **Die Begründung des Ergebnisses fehlt**, und **Abschließen** bleibt gesperrt.
+
+![Begründungsfeld bei genau einem zutreffenden Kriterium](./images/swa-ein-kriterium-begruendung.png)
+
+Begründe kurz, warum dieses eine Kriterium bei dieser Verarbeitung kein hohes Risiko für die Betroffenen bedeutet, zum Beispiel: „Die Webanalyse bewertet Besucher nur pseudonym und in Gruppen, es entstehen keine Einzelprofile und keine Entscheidungen über Personen.“ Danach kannst du die Analyse abschließen. Kommst du beim Begründen zum Schluss, dass das Risiko doch hoch ist, wähle über **Ergebnis anpassen** **DSFA erforderlich**.
+
+## Nach dem Abschluss
+
+- Die abgeschlossene Analyse ist schreibgeschützt. Sie bewahrt den Wortlaut der Fragen und Listen, wie er beim Abschluss galt, auch wenn sich der Katalog später ändert.
+- Das Ergebnis landet an der Verarbeitungstätigkeit im Reiter **DSFA** als **DSFA erforderlich** (siehe [Verarbeitungstätigkeiten](./verarbeitungstaetigkeiten.mdx#der-reiter-dsfa)).
+- Ändert sich die Verarbeitung, startest du über **Neue Schwellenwertanalyse** eine neue **Fassung**. Kopexa übernimmt die bisherigen Antworten, und die alte Fassung wird ersetzt, sobald du die neue abschließt. Bis dahin gilt das Ergebnis der alten Fassung.
+- Über das Drucksymbol speicherst du die Analyse als PDF, etwa für die Akte.

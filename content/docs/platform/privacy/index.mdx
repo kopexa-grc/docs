@@ -1,0 +1,52 @@
+---
+title: Datenschutz
+icon: Lock
+description: Verarbeitungsverzeichnis, Schwellenwertanalyse und Datenschutz-Folgenabschätzung in Kopexa
+---
+
+Im Bereich **Datenschutz** führst du das Verzeichnis deiner Verarbeitungstätigkeiten (VVT) nach Art. 30 DSGVO und prüfst für jede Verarbeitung, ob eine **Datenschutz-Folgenabschätzung (DSFA)** nach Art. 35 DSGVO nötig ist. Wenn ja, führt dich Kopexa durch die DSFA bis zur Freigabe.
+
+![Navigation im Bereich Datenschutz](./images/navigation-datenschutz.png)
+
+## So hängt alles zusammen
+
+1. **[Verarbeitungstätigkeit](./verarbeitungstaetigkeiten.mdx)** erfassen: Zweck, Rechtsgrundlagen, betroffene Personen, Empfänger und Lieferanten.
+2. **[Schwellenwertanalyse](./schwellenwertanalyse.mdx)** je Verarbeitungstätigkeit: Ist eine DSFA nötig? Das Ergebnis und die Begründung hält Kopexa fest, auch wenn keine DSFA nötig ist.
+3. **[DSFA](./dsfa.mdx)** durchführen, wenn die Analyse sie verlangt: Risiken bewerten, Maßnahmen zuordnen, Stellungnahme des Datenschutzbeauftragten einholen, im Vier-Augen-Prinzip freigeben und regelmäßig überprüfen.
+
+Die Risiken einer DSFA sind ganz normale Risiken aus deinem [Risikoregister](../compliance/risks/index.mdx), die Maßnahmen sind deine Maßnahmen aus dem Bereich Compliance. Du pflegst also nichts doppelt.
+
+## Wo finde ich was?
+
+| Menüpunkt | Inhalt |
+|-----------|--------|
+| **Verarbeitungstätigkeiten** | Dein Verzeichnis der Verarbeitungstätigkeiten (VVT). |
+| **Betroffenenanfragen** | Anfragen betroffener Personen, etwa auf Auskunft oder Löschung. |
+| **DSFA** | Alle Datenschutz-Folgenabschätzungen mit Status und höchstem Restrisiko. |
+| **Schwellenwertanalyse** | Alle Verarbeitungstätigkeiten mit dem Stand ihrer Analyse. |
+
+## Einstellungen für die DSFA
+
+Bevor du die erste Schwellenwertanalyse startest, prüf die Einstellungen deines Space:
+
+<Path items={[
+  { label: "Einstellungen", icon: "Settings" },
+  { label: "Space-Einstellungen" },
+  { label: "Allgemein" },
+  { label: "Datenschutz-Folgenabschätzung" },
+]} />
+
+![Einstellungen zur Datenschutz-Folgenabschätzung](./images/dsfa-einstellungen.png)
+
+- **Land:** Bestimmt, welches Recht gilt und welche Listen der Aufsichtsbehörden zur Wahl stehen. Kopexa kennt die Listen für **Deutschland**, **Österreich** und die **Schweiz**:
+
+  | Land | Rechtsgrundlage | Listen |
+  |------|-----------------|--------|
+  | Deutschland | Art. 35 DSGVO | Muss-Liste der DSK für den nicht-öffentlichen Bereich |
+  | Österreich | Art. 35 DSGVO | Muss-Liste (DSFA-V) und Ausnahmeliste (DSFA-AV) der Datenschutzbehörde |
+  | Schweiz | Art. 22 DSG | Fälle nach Art. 22 Abs. 2 DSG |
+
+  Bei anderen EU- und EWR-Staaten gilt Art. 35 DSGVO, eine Liste der Behörde ist dann nicht hinterlegt. Außerhalb von EU, EWR und Schweiz dienen die Kriterien als Orientierung.
+
+- **Vorausgewählte Muss-Liste:** Diese Liste ist in neuen Schwellenwertanalysen schon ausgewählt. Du kannst sie pro Analyse ändern.
+- **Selbstfreigabe von DSFAs erlauben:** Ist der Schalter aus, muss eine andere Person die DSFA freigeben als die, die sie eingereicht hat (Vier-Augen-Prinzip). Lass ihn aus, wenn in deinem Team mehrere Personen DSFAs bearbeiten.
