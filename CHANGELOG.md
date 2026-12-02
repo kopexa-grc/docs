@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.16.0](https://github.com/kopexa-grc/docs/compare/docs-v1.15.1...docs-v1.16.0) (2026-12-02)
+
+
+### Features
+
+* **docs:** document retention policies with period start ([#420](https://github.com/kopexa-grc/docs/issues/420)) ([66df68e](https://github.com/kopexa-grc/docs/commit/66df68e2c38de02e9f26c4f610153e2660b86ed3))
+* **docs:** document vendor contracts and DPIA ([#419](https://github.com/kopexa-grc/docs/issues/419)) ([d5c4772](https://github.com/kopexa-grc/docs/commit/d5c47727201277be9cfd1b433c2bd1c0af6b2241))
+* **risks:** document the CSV risk import ([e72176d](https://github.com/kopexa-grc/docs/commit/e72176daf1cdc0ad21b2db03ab22849b6156bfa8))
+
 ## [1.15.1](https://github.com/kopexa-grc/docs/compare/docs-v1.15.0...docs-v1.15.1) (2026-11-16)
 
 
