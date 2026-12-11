@@ -13,17 +13,21 @@ Sobald ein Besucher ein Dokument mit Schranke öffnen möchte, entsteht eine **Z
 Für jede Anfrage siehst du:
 
 - **Besucher**: Name (falls angegeben), E-Mail-Adresse und Firma.
-- **E-Mail bestätigt**: ob der Besucher den Bestätigungslink angeklickt hat.
-- **NDA-Status**: ob die Vertraulichkeitsvereinbarung angenommen, abgelehnt oder noch offen ist.
-- **Angefragt am**: wann die Anfrage einging.
+- **E-Mail verifiziert**: ob der Besucher den Bestätigungslink angeklickt hat.
+- **NDA**: der Stand der Vertraulichkeitsvereinbarung, also „Wartet auf Freigabe", „Freigegeben", „Abgelehnt", „Abgelaufen" oder „Keine Zustimmung".
+- **Angefragt**: wann die Anfrage einging.
 
-Du kannst nach Datum sortieren und nach E-Mail-Bestätigung oder NDA-Status filtern.
+Du kannst nach Datum sortieren, nach E-Mail-Adresse suchen und nach E-Mail-Verifizierung filtern. Über **Ansicht** wechselst du zu **Wartet auf Freigabe**: Dort stehen nur die NDA-Zustimmungen, über die du noch entscheiden musst. Ein Klick auf eine Anfrage öffnet die Details, dort gibst du frei, lehnst ab oder widerrufst einen Zugang.
 
 ## Die zwei Zugangswege
 
 - **E-Mail-Verifizierung**: Bei Dokumenten mit der Stufe „E-Mail erforderlich" genügt es, dass der Besucher seine Adresse bestätigt. Danach kann er diese Dokumente selbst herunterladen, ohne dass du etwas tun musst.
-- **NDA-Freigabe**: Bei Dokumenten mit der Stufe „NDA erforderlich" nimmt der Besucher zusätzlich deine Vertraulichkeitsvereinbarung an. Die Anfrage landet dann bei dir: Du **gibst frei** oder **lehnst ab**. Erst nach der Freigabe erhält der Besucher Zugriff, heruntergeladene Dokumente tragen bei Bedarf ein Wasserzeichen.
+- **NDA**: Bei Dokumenten mit der Stufe „NDA erforderlich" bestätigt der Besucher seine E-Mail-Adresse und nimmt zusätzlich deine Vertraulichkeitsvereinbarung an. Was danach passiert, legt die Einstellung **NDA-Freigabe durch Admin erforderlich** fest:
+  - **Aus**: Der Besucher sieht die Dokumente direkt nach seiner Zustimmung.
+  - **An**: Die Zustimmung wartet auf dich. Du **gibst frei** oder **lehnst ab**. Nach der Freigabe bekommt der Besucher eine E-Mail mit einem Link zu den Dokumenten, nach einer Ablehnung bekommt er keine.
+
+  Heruntergeladene Dokumente tragen bei Bedarf ein Wasserzeichen.
 
 <Callout title="Zusammenhang">
-Welche Schranke greift, legst du pro Dokument über die [Sichtbarkeitsstufe](./documents.mdx) fest. Die Vertraulichkeitsvereinbarung selbst pflegst du im Trust Center; ob eine Freigabe nötig ist, steuerst du über die entsprechende Einstellung.
+Welche Schranke greift, legst du pro Dokument über die [Sichtbarkeitsstufe](./documents.mdx) fest. Die Vertraulichkeitsvereinbarung selbst pflegst du im Trust Center. Ob du jede Zustimmung freigibst, stellst du unter **Zugriffsanfragen > Einstellungen** ein. Die Einstellung gilt sofort, ohne Veröffentlichen. Schaltest du sie später ein, behalten Besucher, die schon Zugriff haben, ihn. Du kannst ihn in den Details widerrufen.
 </Callout>
