@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.16.1](https://github.com/kopexa-grc/docs/compare/docs-v1.16.0...docs-v1.16.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* describe the NDA approval switch for trust center requests ([8102e93](https://github.com/kopexa-grc/docs/commit/8102e93933ebb2457746cd548786b04824704184))
+
 ## [1.16.0](https://github.com/kopexa-grc/docs/compare/docs-v1.15.1...docs-v1.16.0) (2026-12-02)
 
 
