@@ -10,11 +10,13 @@ So sieht jeder im Team auf einen Blick, woran ein Risiko hängt. Und der Auditor
 
 ## Mögliche Status
 
+
+<YouTube id="XiVkadTkij0" title="Behandlung, Status und Neubewertung" start={291} end={434} note="Kapitel 5 und 6 aus „Risikomanagement in Kopexa“" />
 | Status | Bedeutung |
 |--------|-----------|
 | **Aktiv** | Risiko ist vollständig bewertet, eine Behandlungsstrategie ist gewählt, sie greift (Nachweise wirksam) und die Risikotoleranz ist eingehalten. Es ist nichts offen. |
-| **Aufmerksamkeit erforderlich** | Mindestens eine Bedingung für *Aktiv* ist nicht erfüllt. Zum Beispiel fehlen Pflichtangaben, das Restrisiko überschreitet die Toleranz, eine Maßnahme ist nicht wirksam, oder die nächste Überprüfung ist überfällig. |
-| **Archiviert** | Risiko ist aus dem aktiven Management raus. Entweder manuell archiviert oder die Behandlungsstrategie *Vermeiden* (AVOID) wurde gewählt und damit ist die risikobehaftete Aktivität abgeschafft. |
+| **Handlungsbedarf** | Mindestens eine Bedingung für *Aktiv* ist nicht erfüllt. Zum Beispiel fehlen Pflichtangaben, das Restrisiko überschreitet die Toleranz, eine Maßnahme ist nicht wirksam, oder die nächste Überprüfung ist überfällig. |
+| **Archiviert** | Risiko ist aus dem aktiven Management raus, weil es archiviert wurde: manuell oder auf Wunsch beim Wählen der Behandlungsstrategie *Vermeiden*. |
 
 ## Was den Status bestimmt
 
@@ -25,12 +27,15 @@ Kopexa bewertet das Risiko bei jeder Änderung am Risiko selbst oder an einer ve
 3. **Fälligkeit der Überprüfung:** Das Datum der nächsten Überprüfung darf nicht in der Vergangenheit liegen.
 4. **Risikotoleranz:** Das Restrisiko darf die Schwelle der Risiko-Kategorie nicht überschreiten (bei Bedrohungen) bzw. den Zielwert nicht unterschreiten (bei Chancen).
 5. **Behandlungsstrategie:** Eine Strategie muss gewählt sein.
-6. **Strategie *Vermeiden* (AVOID):** Führt direkt zu *Archiviert*, da die risikobehaftete Aktivität nicht mehr stattfindet.
-7. **Aktive Strategien:** *Mindern*, *Verbessern* oder *Ausnutzen* setzen voraus, dass **alle** verknüpften Maßnahmen den Status *Wirksam* haben. Eine einzige *eingeschränkt wirksame* oder *nicht wirksame* Maßnahme reicht für *Aufmerksamkeit erforderlich*.
-8. **Passive Strategien:** *Akzeptieren*, *Übertragen* oder *Teilen* verlangen keine Maßnahmen. Wenn 1 bis 6 sauber sind, ist das Risiko *Aktiv*.
+6. **Aktive Strategien:** *Mindern*, *Verbessern* oder *Ausschöpfen* setzen voraus, dass mindestens eine Maßnahme verknüpft ist und **alle** verknüpften Maßnahmen den Status *Wirksam* haben. Eine einzige *eingeschränkt wirksame* oder *nicht wirksame* Maßnahme reicht für *Handlungsbedarf*.
+7. **Passive Strategien:** *Akzeptieren*, *Übertragen*, *Teilen* oder *Vermeiden* verlangen keine Maßnahmen. Sind die Punkte 1 bis 5 erfüllt, ist das Risiko *Aktiv*.
+
+Wählst du *Vermeiden*, fragt Kopexa, ob du das Risiko auch direkt archivieren möchtest. Voreingestellt ist *Nicht archivieren*. Archivierte Risiken lassen sich wiederherstellen, auch vermiedene.
+
+Auf der Detailseite zeigt die Karte **Status**, wie viele dieser Bedingungen erfüllt sind (zum Beispiel „6 von 7 erfüllt“). Ein Klick darauf listet die einzelnen Punkte und markiert den offenen.
 
 <Callout type="info" title="Maßnahmen-Status fließt durch">
-Der Status einer Maßnahme ist seinerseits automatisch aus deren Nachweisen und offenen Aufgaben abgeleitet (siehe [Maßnahmen](/platform/compliance/control-implementations)). Wenn eine verknüpfte Aufgabe 30 Tage überfällig wird, fällt die Maßnahme auf *Eingeschränkt wirksam*. Damit hängt auch das Risiko auf *Aufmerksamkeit erforderlich*, bis du die Aufgabe schließt oder das Fälligkeitsdatum verlängerst.
+Der Status einer Maßnahme ist seinerseits automatisch aus deren Nachweisen und offenen Aufgaben abgeleitet (siehe [Maßnahmen](/platform/compliance/control-implementations)). Wenn eine verknüpfte Aufgabe mehr als 30 Tage überfällig ist, fällt die Maßnahme auf *Eingeschränkt wirksam*. Damit hängt auch das Risiko auf *Handlungsbedarf*, bis du die Aufgabe schließt oder das Fälligkeitsdatum verlängerst.
 </Callout>
 
 ## Entscheidungsbaum
@@ -41,21 +46,19 @@ flowchart TD
     Start([Risiko geändert]) --> Archived{Risiko<br/>archiviert?}
     Archived -->|Ja| ARCH[Archiviert]
     Archived -->|Nein| Prereq{Verantwortliche:r +<br/>Bewertungen<br/>vollständig?}
-    Prereq -->|Nein| NA1[Aufmerksamkeit<br/>erforderlich]
+    Prereq -->|Nein| NA1[Handlungsbedarf]
     Prereq -->|Ja| Review{Überprüfung<br/>überfällig?}
-    Review -->|Ja| NA2[Aufmerksamkeit<br/>erforderlich]
+    Review -->|Ja| NA2[Handlungsbedarf]
     Review -->|Nein| Appetite{Restrisiko<br/>außerhalb<br/>Toleranz?}
-    Appetite -->|Ja| NA3[Aufmerksamkeit<br/>erforderlich]
+    Appetite -->|Ja| NA3[Handlungsbedarf]
     Appetite -->|Nein| Treatment{Behandlung<br/>gewählt?}
-    Treatment -->|Nein| NA4[Aufmerksamkeit<br/>erforderlich]
-    Treatment -->|Vermeiden| ARCH2[Archiviert]
-    Treatment -->|Mindern /<br/>Verbessern /<br/>Ausnutzen| Measures{Alle Maßnahmen<br/>wirksam?}
-    Treatment -->|Akzeptieren /<br/>Übertragen /<br/>Teilen| ON[Aktiv]
-    Measures -->|Nein| NA5[Aufmerksamkeit<br/>erforderlich]
+    Treatment -->|Nein| NA4[Handlungsbedarf]
+    Treatment -->|Mindern /<br/>Verbessern /<br/>Ausschöpfen| Measures{Maßnahmen verknüpft<br/>und alle wirksam?}
+    Treatment -->|Akzeptieren /<br/>Übertragen /<br/>Teilen /<br/>Vermeiden| ON[Aktiv]
+    Measures -->|Nein| NA5[Handlungsbedarf]
     Measures -->|Ja| ON2[Aktiv]
 
     style ARCH fill:#e5e7eb,stroke:#6b7280
-    style ARCH2 fill:#e5e7eb,stroke:#6b7280
     style NA1 fill:#fee2e2,stroke:#ef4444
     style NA2 fill:#fee2e2,stroke:#ef4444
     style NA3 fill:#fee2e2,stroke:#ef4444
@@ -68,15 +71,15 @@ flowchart TD
 
 ## Häufige Status-Übergänge
 
-### Neu angelegtes Risiko → *Aufmerksamkeit erforderlich*
+### Neu angelegtes Risiko → *Handlungsbedarf*
 
 Direkt nach dem Anlegen fehlen typischerweise Bewertungen, Verantwortliche oder Behandlungsstrategie. Kopexa erinnert dich daran, dass du das Risiko noch komplettieren musst.
 
-### *Aufmerksamkeit erforderlich* → *Aktiv*
+### *Handlungsbedarf* → *Aktiv*
 
 Wenn du alle Pflichtangaben gemacht hast, die Behandlung wählst, ggf. wirksame Maßnahmen verknüpft sind und das Restrisiko innerhalb der Toleranz liegt, schaltet das Risiko auf *Aktiv*.
 
-### *Aktiv* → *Aufmerksamkeit erforderlich*
+### *Aktiv* → *Handlungsbedarf*
 
 Dieser Übergang ist der wichtigste. Er zeigt, dass etwas im laufenden Betrieb aus dem Ruder läuft. Häufige Auslöser:
 
@@ -85,14 +88,14 @@ Dieser Übergang ist der wichtigste. Er zeigt, dass etwas im laufenden Betrieb a
 - Das Datum der nächsten Überprüfung verstreicht ungenutzt.
 - Die Risikotoleranz der Kategorie wird gesenkt.
 
-### *Aktiv* / *Aufmerksamkeit erforderlich* → *Archiviert*
+### *Aktiv* / *Handlungsbedarf* → *Archiviert*
 
 Zwei Wege:
 - **Manuell archivieren:** Wenn das Risiko nicht mehr relevant ist (z. B. das betroffene Asset wird abgeschafft).
-- **Behandlung *Vermeiden* wählen:** Kopexa archiviert das Risiko automatisch, weil die zugrundeliegende Aktivität nicht mehr stattfindet.
+- **Behandlung *Vermeiden* wählen:** Kopexa fragt, ob du das Risiko auch direkt archivieren möchtest. Nur wenn du *Archivieren* wählst, wird es archiviert. Mit *Nicht archivieren* bleibt es im Register und läuft als passive Strategie weiter.
 
 <Callout type="info">
-Archivierte Risiken bleiben für Audits und Historie erhalten. Sie tauchen nur nicht mehr in der Standard-Liste oder in aktiven KPIs auf.
+Archivierte Risiken bleiben für Audits und Historie erhalten. Sie tauchen nicht mehr in der Standard-Liste auf, sondern im Reiter **Archiv**, und lassen sich bei Bedarf wiederherstellen.
 </Callout>
 
 ## Wann läuft die Statusberechnung?

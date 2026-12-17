@@ -112,9 +112,9 @@ Der Status einer Maßnahme wird **automatisch** aus den verknüpften Nachweisen 
 
 | Status | Bedeutung | Wann |
 |--------|-----------|------|
-| **Wirksam** | Maßnahme ist nachweislich wirksam | Alle verknüpften Nachweise haben den Status *Bestanden* **und** keine verknüpfte offene Aufgabe ist überfällig |
-| **Eingeschränkt wirksam** | Maßnahme ist teilweise wirksam | Mindestens ein verknüpfter Nachweis ist nicht *Bestanden*, **oder** eine verknüpfte offene Aufgabe ist seit mehr als 30 Tagen überfällig |
-| **Nicht wirksam** | Maßnahme ist nicht wirksam (auch Default für neue Maßnahmen) | Es liegen keine Nachweise vor |
+| **Wirksam** | Maßnahme ist nachweislich wirksam | Alle verknüpften Nachweise haben den Status *Gültig*, es hängt kein Platzhalter daran **und** keine verknüpfte offene Aufgabe ist seit mehr als 30 Tagen überfällig |
+| **Eingeschränkt wirksam** | Maßnahme ist teilweise wirksam | Mindestens ein verknüpfter Nachweis ist nicht *Gültig* (zum Beispiel *Ungültig*, *Ausstehend* oder ein Platzhalter mit *Beleg fehlt*), **oder** eine verknüpfte offene Aufgabe ist seit mehr als 30 Tagen überfällig |
+| **Nicht wirksam** | Maßnahme ist nicht wirksam (auch Default für neue Maßnahmen) | Es liegen keine Nachweise mit Beleg vor (keine Nachweise oder nur Platzhalter) |
 | **Archiviert** | Maßnahme wurde stillgelegt | Manuell archiviert. Wird in Kontroll- und Trust-Center-Aggregaten ignoriert |
 
 <Callout type="info" title="Wann eine Aufgabe als überfällig zählt">
@@ -130,9 +130,10 @@ Sobald du die Aufgabe schließt oder das Fälligkeitsdatum verlängerst, fällt 
 
 <Mermaid chart={`
 flowchart LR
-  A[Nicht wirksam] -->|Nachweis hinzugefügt| B[Eingeschränkt wirksam]
-  B -->|alle Nachweise Bestanden| C[Wirksam]
-  C -->|Nachweis Bestanden fällt weg<br/>oder Aufgabe 30 Tage überfällig| B
+  A[Nicht wirksam] -->|Nachweis mit Beleg,<br/>noch nicht alle gültig| B[Eingeschränkt wirksam]
+  A -->|Nachweise mit Beleg,<br/>alle gültig| C[Wirksam]
+  B -->|alle Nachweise gültig| C[Wirksam]
+  C -->|Nachweis nicht mehr gültig<br/>oder Aufgabe 30 Tage überfällig| B
   A -.->|manuell| D[Archiviert]
   B -.->|manuell| D
   C -.->|manuell| D
@@ -148,7 +149,7 @@ flowchart LR
 Der Maßnahmen-Status wird neu berechnet, sobald sich etwas Relevantes ändert:
 
 - Du änderst die Maßnahme selbst (Status, verknüpfte Nachweise, Aufgaben, Kontrollen)
-- Ein verknüpfter Nachweis wechselt den Status (z. B. *Bestanden* → *Nicht bestanden*)
+- Ein verknüpfter Nachweis wechselt den Status (z. B. *Gültig* → *Ungültig*)
 - Eine verknüpfte Aufgabe wird angefasst (Fälligkeitsdatum verschoben, Aufgabe geschlossen)
 - Ein Dokument wird archiviert (wirkt auf die daran hängenden Nachweise)
 
@@ -233,17 +234,23 @@ Der Zusammenhang Risiko → Maßnahme → Nachweis ist damit dokumentiert.
 
 ## Nachweise hinzufügen
 
+
+<YouTube id="Fl2QPEzUkBY" title="Nachweise in Kopexa sammeln und aktuell halten" />
 Nachweise gehören zur Maßnahme, nicht zum Kontrolle. Das ergibt Sinn: Du weist nach, dass die Maßnahme umgesetzt ist – nicht, dass eine Kontrolle existiert.
 
 1. Öffne die Maßnahme
-2. Gehe zum Tab **Nachweise**
-3. Klicke **Nachweis hinzufügen**
-4. Wähle eine Datei oder erstelle einen Text-Eintrag
-5. Füge eine Beschreibung hinzu (was zeigt diese Nachweis?)
-6. Klicke **Hochladen**
+2. Klicke im Abschnitt **Nachweise** auf **Nachweis verknüpfen**
+3. Wähle einen vorhandenen Nachweis aus der Liste oder klicke auf **Neuen Nachweis erstellen**
+4. Beantworte die Frage **Was möchtest du als Nachweis hinterlegen?**:
+   - **Dokument:** ein vorhandenes Dokument verknüpfen, eine Datei hochladen oder ein neues Rich-Text-Dokument anlegen. Die Gültigkeit folgt dem Review des Dokuments.
+   - **URL:** auf eine externe Quelle verweisen, mit Name und Adresse. Der Nachweis hat einen eigenen Überprüfungszeitraum.
+   - **Platzhalter:** nur einen Namen festhalten. Der Beleg wird später ergänzt, bis dahin steht der Nachweis auf *Beleg fehlt*.
+5. Klicke **Nachweis hinzufügen**
+
+Alle Nachweise des Space findest du außerdem unter **Compliance → Nachweise**. Ein Nachweis kann mehrere Maßnahmen belegen.
 
 <Callout type="info">
-Nachweise werden versioniert. Wenn du eine neue Version hochlädst, bleibt die alte erhalten. Bei Audits kannst du zeigen, wie sich der Nachweis über die Zeit entwickelt hat.
+Bei Dokument-Nachweisen pflegst du neue Fassungen im Dokument selbst. Der Versionsverlauf des Dokuments bleibt erhalten, sodass du bei Audits zeigen kannst, wie sich der Nachweis über die Zeit entwickelt hat.
 </Callout>
 
 ## Best Practices
@@ -314,16 +321,18 @@ Die Nachweise hängen an der Maßnahme. Wenn eine Auditorin eine Kontrolle prüf
 
 ## Nachweis-Lebenszyklus
 
-In Kopexa hängen Nachweise oft an **Dokumenten**, die selbst einen Lebenszyklus haben (Status, Überprüfung, Versionierung). Dieser Dokument-Lebenszyklus beeinflusst den Nachweis-Status **automatisch**.
+Den Status eines Nachweises setzt du nicht von Hand. Kopexa berechnet ihn automatisch: bei **Dokument-Nachweisen** aus Status und Überprüfung des verknüpften Dokuments, bei **URL-Nachweisen** aus dem eigenen Überprüfungszeitraum, bei **Platzhaltern** steht er auf *Beleg fehlt*.
+
+Getrennt davon zeigt die Spalte **Überprüfung** den Überprüfungsstatus (zum Beispiel *Genehmigt*, *Ausstehend* oder *Überfällig*).
 
 ### Nachweis-Status
 
 | Status | Bedeutung | Typische Ursache |
 |--------|-----------|------------------|
-| **Ausstehend** | Nachweis ist angelegt, aber noch nicht geprüft | Neu erstellt |
-| **Handlung erforderlich** | Unterliegendes Dokument ist in Überprüfung oder abgelaufen | Dokument abgelaufen / Überprüfung fällig |
-| **Bestanden** | Nachweis ist gültig und freigegeben | Dokument veröffentlicht und freigegeben |
-| **Nicht bestanden** | Nachweis ist ungültig | Dokument widerrufen, gelöscht oder Überprüfung nicht erfolgreich |
+| **Beleg fehlt** | Platzhalter ohne Dokument oder URL | Nachweis als Platzhalter angelegt |
+| **Ausstehend** | Nachweis ist angelegt, aber noch nicht bestätigt | Dokument noch nicht veröffentlicht oder Überprüfung ausstehend; neuer URL-Nachweis vor der ersten Freigabe |
+| **Gültig** | Nachweis ist gültig | Dokument veröffentlicht und freigegeben; URL-Nachweis freigegeben |
+| **Ungültig** | Nachweis ist ungültig | Überprüfung überfällig oder Änderungen angefordert; Dokument archiviert oder gelöscht |
 
 ### Wirkungskette
 
@@ -336,11 +345,13 @@ flowchart LR
 
 ### Beispiel
 
-- Eine Richtlinie (Dokument) läuft in den jährlichen Überprüfungszyklus.
-- Das Dokument springt auf den Status **„Überprüfung erforderlich"**.
-- Alle Nachweise, die auf dieser Richtlinie basieren, wechseln automatisch auf **„Handlung erforderlich"**.
-- Die betroffenen Maßnahmen fallen auf **„Eingeschränkt wirksam"** oder **„Nicht wirksam"**.
+- Eine Richtlinie (Dokument) hat einen jährlichen Überprüfungszeitraum.
+- Die Überprüfung wird nicht rechtzeitig erledigt, das Dokument steht in der Überprüfung auf **„Überfällig"**.
+- Alle Nachweise, die auf dieser Richtlinie basieren, wechseln automatisch auf **„Ungültig"**.
+- Die betroffenen Maßnahmen fallen auf **„Eingeschränkt wirksam"**.
 - Die zugehörigen Kontrollen schalten von **„Umgesetzt"** auf **„Teilweise umgesetzt"**.
+
+Bei URL-Nachweisen gilt dasselbe mit ihrem eigenen Überprüfungszeitraum: Ist die Überprüfung überfällig, wird der Nachweis *Ungültig* und die Maßnahme *Eingeschränkt wirksam*.
 
 So entsteht eine **durchgehende Kette**: Dokument → Nachweis → Maßnahme → Kontrolle.
 

@@ -4,59 +4,74 @@ icon: FilePlus
 description: Anleitung zum Erfassen eines neuen Risikos in Kopexa
 ---
 
-Mit **Risiken** identifizierst, bewertest und behandelst du Risiken in deinem Space – verknüpft mit **Assets**, **Kontrollen**, **Nachweis** und **Aufgaben**.  
+Mit **Risiken** identifizierst, bewertest und behandelst du Risiken in deinem Space – verknüpft mit **Assets**, **Maßnahmen**, **Nachweisen** und **Aufgaben**.  
 Diese Seite bündelt **Konzept**, **How-to**, **UI-Referenz** und **FAQ** auf einen Blick.
 
 > **Voraussetzungen**
 > - Du befindest dich in einem Space (`/s/{space_id}`).
 > - Im Idealfall sind bereits **Assets** im [Inventory](../../organization/assets/index.mdx) erfasst.
 
-##  Leere Liste & CTA
+## Das Risikoregister
 
-Wenn noch keine Risiken vorhanden sind, zeigt Kopexa eine leere Ansicht mit einem klaren **Call-to-Action** oben rechts.
+Unter **Compliance → Risiken** öffnest du das **Risikoregister**. Oben stehen Kennzahlen (Gesamt, Handlungsbedarf, Toleranz überschritten, Mir zugewiesen) und die **Risiko-Heatmap**, umschaltbar zwischen Brutto und Netto. Darunter folgt die Liste mit Status, Überprüfung, Verantwortlichem und Risikostufe.
 
-![Leere Risiko-Liste mit CTA „Risiko hinzufügen“](./images/risks-empty.png)
+![Risikoregister mit Kennzahlen, Heatmap und Liste](./images/risks-list.png)
 
-- **Suche & Filter:** oben (Status, Verantwortliche, Severity, Asset)
-- **Risiko hinzufügen:** eröffnet den Create-Drawer
+- **Filter hinzufügen & Suche:** über der Liste (zum Beispiel Status, Kategorie, Behandlung, Überprüfung)
+- **Reiter Archiv** und **Kategorien:** archivierte Risiken und die Risikokategorien mit ihrer Toleranz
+- **Risiko hinzufügen:** öffnet das Formular zum Anlegen
+- **Reiter Katalog:** fertige Risikovorlagen zum Übernehmen
+
+## Risiko aus dem Katalog anlegen
+
+
+<YouTube id="XiVkadTkij0" title="Vorlagen aus dem Katalog" start={77} end={149} note="Kapitel 2 aus „Risikomanagement in Kopexa“" />
+Statt bei null anzufangen, kannst du Risiken aus dem Katalog übernehmen:
+
+1. Öffne im Risikoregister den Reiter **Katalog**. Jede Vorlage zeigt Beschreibung, **Kategorie**, die Auswirkung auf die Schutzziele (**CIA**) und passende **Kontrollen**.
+2. Suche über **Risiken suchen...** oder filtere nach Kategorie.
+3. Klicke auf **+** in der Zeile und bestätige die Abfrage **Risiko aus Katalog importieren**. Kopexa legt das Risiko mit vorausgefüllten Werten in deinem Space an.
+4. Mehrere Vorlagen auf einmal: Zeilen per Checkbox auswählen und auf **Risiken erstellen** klicken.
+
+Die Bewertung ist dabei nicht vorausgefüllt. Du bewertest das Risiko danach auf der Detailseite (siehe unten).
 
 ## Neues Risiko anlegen (Beispiel)
 
-Klicke auf **„Risiko hinzufügen“**. Der **Create-Drawer** öffnet sich:
+Klicke auf **„Risiko hinzufügen“**. Das Formular öffnet sich:
 
-![Create-Drawer: Neues Risiko anlegen](./images/risks-create-drawer.png)
+![Formular: Neues Risiko anlegen](./images/risks-create-drawer.png)
 
-**Beispieldaten zum Übernehmen**
+Pflicht ist nur der **Titel**. Alle anderen Felder kannst du auch später ergänzen. Neu angelegte Risiken sind immer vom Typ *Gefahr*, eine Auswahl gibt es im Formular derzeit nicht.
 
-- **Titel:** Ungepatchter VPN-Gateway erlaubt veraltete TLS-Cipher  
-- **Beschreibung:**  
-  Unser Edge-VPN (vpn-gw-01) akzeptiert noch veraltete TLS-Cipher.  
-  Angreifer könnten schwache Verschlüsselung erzwingen und Datenverkehr kompromittieren.  
-  Betroffen ist externer Remote-Zugriff von Mitarbeitenden und Dienstleistern.
-- **Wahrscheinlichkeit (Likelihood):** **Möglich**  
-- **Konsequenz (Impact):** **Moderat**  
-- **Hinweis:** Die **Matrix** berechnet daraus automatisch den initialen **Risikowert**.  
-- **Speichern** – das Risiko erscheint nun in der Liste.
+- **Titel:** zum Beispiel „Ungepatchter VPN-Gateway erlaubt veraltete TLS-Cipher“  
+- **Kategorie:** bestimmt die Risikotoleranz, gegen die das Restrisiko geprüft wird  
+- **Kontext:** betroffene **Assets** und **Lieferanten**, zum Beispiel „vpn-gw-01“  
+- **Verantwortlicher:** die Person, die das Risiko steuert  
+- **Labels**
 
-> **Tipp:** Verknüpfe das Risiko direkt mit dem betroffenen **Asset** (z. B. „vpn-gw-01“) und relevanten **Kontrollen** (z. B. „Secure Configuration“, „Strong Crypto“), sobald du es gespeichert hast.
+Mit **Speichern** öffnet Kopexa die Detailseite des neuen Risikos. Mit **Speichern & Neu** bleibt das Formular für das nächste Risiko offen.
+
+Beschreibung, Bewertung und Behandlung ergänzt du auf der Detailseite.
+
+> **Tipp:** Verknüpfe das Risiko nach dem Speichern auch mit passenden **Maßnahmen** (Reiter **Maßnahmen**).
 
 ## Risiko-Detailseite
 
-Nach dem Speichern gelangst du in die **Detailansicht**. Hier siehst du **Bewertung** und **Behandlung** nebeneinander sowie alle Kontext-Infos rechts.
+Nach dem Speichern gelangst du in die **Detailansicht**. Hier ergänzt du **Beschreibung**, **Bewertung** und **Behandlung**; rechts stehen Status und Kontext.
 
 ![Risiko-Detailseite mit Bewertung, Behandlung und Seitenleiste](./images/risks-detail.png)
 
 **Linke Seite (Inhalt)**  
-- **Beschreibung:** kurze, präzise Problem- und Kontextdarstellung  
-- **Risikobewertung:** Initiale Matrix mit **Wahrscheinlichkeit**, **Konsequenz** und abgeleitetem **Score**  
-- **Risikobehandlung:** Strategie wählen (avoid/mitigate/transfer/accept) und begründen
+- **Beschreibung:** kurze, präzise Problem- und Kontextdarstellung, zum Beispiel: „Unser Edge-VPN (vpn-gw-01) akzeptiert noch veraltete TLS-Cipher. Angreifer könnten schwache Verschlüsselung erzwingen und Datenverkehr kompromittieren.“  
+- **Initiales Risiko** und **Restrisiko:** Über den Stift (**Risikobewertung bearbeiten**) öffnest du die 5×5-Matrix und wählst **Wahrscheinlichkeit** und **Konsequenz**, im Beispiel *Möglich* und *Hoch*. Kopexa berechnet daraus den **Risikowert** (hier 12, *C - Mittel*). Nach den Maßnahmen bewertest du das Restrisiko, im Beispiel *Gering* und *Moderat*, also 6, *B - Niedrig*.  
+- **Risikobehandlung:** Strategie wählen (*Mindern*, *Übertragen*, *Vermeiden*, *Akzeptieren*; bei Chancen *Ausschöpfen*, *Verbessern*, *Teilen*, *Akzeptieren*) und begründen
 
 **Rechte Seite (Kontext & Aktionen)**  
-- **Status & Verantwortliche:r**  
-- **Überprüfung & Überwachung:** Intervall (z. B. jährlich/vierteljährlich), nächste/letzte Prüfung, Reviewer  
-- **Aufgaben (Aufgaben):** Maßnahmen planen (z. B. „TLS konfigurieren & schwache Cipher verbieten“)  
-- **Kontrollen:** relevante **Kontrollen** verlinken  
-- **Assets:** betroffene **Assets** referenzieren
+- **Status & Verantwortliche:r:** Die Karte **Status** zeigt, welche Bedingungen noch offen sind (siehe [Status](./status.mdx))  
+- **Überprüfung:** Intervall (z. B. jährlich/vierteljährlich), nächste/letzte Überprüfung, Überprüfer  
+- **Aufgaben:** Umsetzung planen (z. B. „TLS konfigurieren & schwache Cipher verbieten“)  
+
+Über die Reiter verknüpfst du **Maßnahmen**, **Assets**, **Lieferanten**, **Prozesse** und **Informationswerte**.
 
 <Callout title="Best Practice">
 Lege **sofort eine Aufgabe** an (Verantwortliche:r + Fälligkeitsdatum) und verknüpfe einen **Nachweis** (z. B. „neue TLS-Config“, „Scan-Report“). Aktualisiere danach den **Restrisiko-Wert**.
@@ -65,26 +80,26 @@ Lege **sofort eine Aufgabe** an (Verantwortliche:r + Fälligkeitsdatum) und verk
 
 ## Bewertung & Behandlung – kurz erklärt
 
-- **Konsequenz (Impact):** Auswirkung auf Vertraulichkeit, Integrität, Verfügbarkeit oder Compliance  
-- **Wahrscheinlichkeit (Likelihood):** Wie wahrscheinlich ist das Ereignis?  
-- **Inherent vs. Residual:** Vor / nach Umsetzung von Maßnahmen  
-- **Behandlung (Treatment):**
-  - **Avoid:** Risikoquelle eliminieren (Service abschalten)
-  - **Mitigate:** Kontrolle einführen/verbessern (Patch, Härtung, MFA)
-  - **Transfer:** Versicherung/Vertragliche Regelung
-  - **Accept:** Bewusst akzeptieren – **mit Begründung & Frist**
+- **Konsequenz:** Auswirkung auf Vertraulichkeit, Integrität, Verfügbarkeit oder Compliance (Stufen 1 *Unbedeutend* bis 5 *Kritisch*)  
+- **Wahrscheinlichkeit:** Wie wahrscheinlich ist das Ereignis? (Stufen 1 *Sehr gering* bis 5 *Sehr wahrscheinlich*)  
+- **Initiales Risiko vs. Restrisiko:** Vor / nach Umsetzung von Maßnahmen  
+- **Behandlung:**
+  - **Vermeiden:** Risikoquelle eliminieren (Service abschalten)
+  - **Mindern:** Maßnahme einführen/verbessern (Patch, Härtung, MFA)
+  - **Übertragen:** Versicherung/Vertragliche Regelung
+  - **Akzeptieren:** Bewusst akzeptieren, **mit Begründung & Frist**
 
 **Für das Beispiel „Ungepatchter VPN-Gateway“**  
-- **Treatment:** *Mitigate*  
+- **Behandlung:** *Mindern*  
 - **Aufgabe:** „TLS-Konfiguration härten: schwache Cipher deaktivieren, nur TLS ≥1.2, Forward Secrecy erzwingen“  
 - **Nachweis:** „Konfig-PR #842“, „Nmap/sslyze Report nach Änderung“  
 - **Restrisiko:** nach Umsetzung neu bewerten (oft 1–2 Stufen niedriger)
 
 ## Workflow, Reviews & Rezertifizierung
 
-- **Status-Flow (empfohlen):** Draft → Assessed → Treatment Planned → In Progress → Closed  
-- **Reviews:** regelmäßige Neubewertung (z. B. quartalsweise bei High-Risiken)  
-- **Rezertifizierung:** Termin im **Überprüfungsintervall** pflegen; Kopexa erinnert über Aufgaben
+- **Status:** Kopexa leitet ihn automatisch ab. Ein neues Risiko steht auf *Handlungsbedarf*, bis Verantwortliche:r, beide Bewertungen und eine Behandlung gesetzt sind und die übrigen Bedingungen erfüllt sind; dann wechselt es auf *Aktiv* (siehe [Status](./status.mdx)).  
+- **Reviews:** regelmäßige Neubewertung (z. B. vierteljährlich bei hohen Risiken)  
+- **Rezertifizierung:** Termin im **Überprüfungsintervall** pflegen; fällige Überprüfungen erscheinen in der Übersicht unter **Meine Reviews** (siehe [Reviews](./reviews.mdx))
 
 ## FAQ & Troubleshooting
 
@@ -92,7 +107,7 @@ import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 
 <Accordions type="single">
   <Accordion title="Zu viele Risiken – wo anfangen?">
-    Priorisiere nach **Konsequenz**. Starte bei **High Konsequenz** + **Likely**.
+    Priorisiere nach **Risikowert**. Starte bei den Stufen *E - Kritisch* und *D - Hoch*. Für den Einstieg helfen Vorlagen aus dem **Katalog**.
   </Accordion>
   <Accordion title="Restrisiko bleibt unverändert.">
     Maßnahmen (Aufgaben) sind ggf. noch **offen** oder **Nachweis** fehlt. Nachpflegen, dann neu bewerten.

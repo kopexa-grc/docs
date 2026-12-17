@@ -15,13 +15,13 @@ Risikomanagement ist ein kontinuierlicher Prozess – Risiken müssen **regelmä
 
 ## Review-Zyklen in Kopexa
 
-Jedes Risiko kann mit einem **Überprüfungsintervall** versehen werden, z. B.:
+Jedes Risiko kann mit einem **Überprüfungsintervall** versehen werden. Zur Auswahl stehen *Monatlich*, *Vierteljährlich*, *Zweimal jährlich*, *Jährlich* und *Nie*. Eine mögliche Aufteilung:
 
-- **Quartalsweise** für kritische/high Risiken
-- **Jährlich** für mittlere Risiken
-- **Alle zwei Jahre** für akzeptierte/niedrige Risiken
+- **Vierteljährlich** für kritische und hohe Risiken
+- **Zweimal jährlich** für mittlere Risiken
+- **Jährlich** für niedrige und akzeptierte Risiken
 
-Diese Intervalle kannst du beim Anlegen oder Aktualisieren des Risikos festlegen. Kopexa zeigt dir das **nächste Review-Datum** in der Detailansicht an.
+Das Intervall und den **Überprüfer** legst du auf der Detailseite des Risikos in der Karte **Überprüfung** fest. Dort siehst du auch **Nächste Überprüfung** und **Letzte Überprüfung**; mit **Genehmigen** oder **Ablehnen** hält der Überprüfer das Ergebnis fest. Ist das Datum der nächsten Überprüfung überschritten, wechselt das Risiko auf den Status *Handlungsbedarf* (siehe [Status](./status.mdx)).
 
 ![Risiko-Detailansicht mit Review-Datum](./images/risks-detail.png)
 
@@ -29,7 +29,7 @@ Diese Intervalle kannst du beim Anlegen oder Aktualisieren des Risikos festlegen
 
 ## Rezertifizierung
 
-Eine **Rezertifizierung** ist eine vertiefte Neubewertung und wird vor allem für **High/Critical Risiken** gefordert.
+Eine **Rezertifizierung** ist eine vertiefte Neubewertung und wird vor allem für **hohe und kritische Risiken** gefordert.
 
 In Kopexa bedeutet das:
 - **Alle Bewertungen und Nachweise erneut prüfen**
@@ -40,23 +40,23 @@ Für Rezertifizierungen kannst du in Kopexa **Aufgaben** mit Fälligkeiten und V
 
 ## Workflow für Reviews und Rezertifizierung
 
-1. **Risiken filtern:** Zeige alle Risiken mit fälligen Reviews im Risikomodul an.
+1. **Risiken filtern:** Im Risikoregister zeigt der Filter **Review fällig** (oder **Überprüfungsstatus**) alle Risiken, deren Überprüfung ansteht.
 2. **Aktualität prüfen:** Sind Beschreibung, Kontext und Assets noch korrekt?
 3. **Wirksamkeit der Maßnahmen bewerten:** Sind alle Aufgaben abgeschlossen? Nachweise aktuell?
-4. **Score anpassen:** Impact und Likelihood ggf. neu bewerten.
-5. **Ergebnisse dokumentieren:** Kommentare und Änderungen werden in Kopexa automatisch versioniert.
-6. **Rezertifizierung durchführen:** Bei High/Critical Risiken vollständige Neubewertung inkl. Maßnahmenplanung.
+4. **Bewertung anpassen:** Wahrscheinlichkeit und Konsequenz ggf. neu bewerten.
+5. **Ergebnisse dokumentieren:** Begründe Änderungen an Bewertung und Behandlung direkt am Risiko.
+6. **Rezertifizierung durchführen:** Bei hohen und kritischen Risiken vollständige Neubewertung inkl. Maßnahmenplanung.
 
 ## Automatisierte Unterstützung
 
-Kopexa erinnert dich an fällige Reviews und Rezertifizierungen:
+Kopexa zeigt dir fällige Reviews an mehreren Stellen:
 
-- **Dashboard-Hinweise:** Fällige Reviews erscheinen im Risiko-Dashboard.
-- **Aufgaben-Integration:** Erstelle Aufgaben für Reviewer direkt aus dem Risiko heraus.
-- **Benachrichtigungen:** Optional über Integrationen (z. B. E-Mail oder Teams/Slack).
+- **Übersicht:** Fällige und überfällige Überprüfungen deiner Risiken (als Verantwortliche:r oder Überprüfer:in) erscheinen im Widget **Meine Reviews**.
+- **Status:** Eine überfällige Überprüfung setzt das Risiko auf *Handlungsbedarf*.
+- **Aufgaben:** Verknüpfe am Risiko Aufgaben für die Rezertifizierung, mit Verantwortlichen und Fälligkeit.
 
 ## Best Practices
 
 - **Verantwortlichkeiten klar zuweisen:** Jeder Risiko-Owner sollte für Reviews und Rezertifizierung zuständig sein.
 - **Review-Workflows mit Kontrollen/Nachweis verknüpfen:** Hilft, die Wirksamkeit objektiv zu prüfen.
-- **Dokumentiere Begründungen:** Warum hat sich Impact oder Likelihood verändert? Diese Nachweise sind auditrelevant.
+- **Dokumentiere Begründungen:** Warum hat sich Konsequenz oder Wahrscheinlichkeit verändert? Diese Nachweise sind auditrelevant.

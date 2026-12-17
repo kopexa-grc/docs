@@ -33,18 +33,20 @@ graph TD
     B --> C[Risikoscore<br/>Auswirkung × Eintrittswahrscheinlichkeit]
     C --> D{Risikostufe}
 
-    D --> E[Kritisch: 16–20<br/>Sofortige Maßnahmen]
-    D --> F[Hoch: 12–15<br/>Priorisierte Behandlung]
-    D --> G[Mittel: 6–11<br/>Geplante Mitigation]
-    D --> H[Niedrig: 1–5<br/>Überwachen/Akzeptieren]
+    D --> E[E - Kritisch: 20–25<br/>Sofortige Maßnahmen]
+    D --> F[D - Hoch: 15–19<br/>Priorisierte Behandlung]
+    D --> G[C - Mittel: 9–14<br/>Geplante Minderung]
+    D --> H[B - Niedrig: 4–8<br/>Überwachen/Akzeptieren]
+    D --> H2[A - Sehr gering: 1–3<br/>Überwachen/Akzeptieren]
 
-    E --> I[MITIGIEREN]
+    E --> I[MINDERN]
     F --> I
-    F --> J[TRANSFERIEREN]
+    F --> J[ÜBERTRAGEN]
     G --> I
     G --> K[AKZEPTIEREN]
     H --> K
     H --> L[VERMEIDEN]
+    H2 --> K
 
     I --> M[Kontrollen]
     I --> N[Maßnahmenpläne]
@@ -57,6 +59,7 @@ graph TD
     style F fill:#fff3e0
     style G fill:#e8f5e8
     style H fill:#f3e5f5
+    style H2 fill:#f3e5f5
 "
 />
 
@@ -85,64 +88,80 @@ Typischer Ablauf:
 
 ## Bewertung & Scoring
 
-- **Impact-Domänen:** Vertraulichkeit, Integrität, Verfügbarkeit, Datenschutz, Reputation, Finanzen  
-- **Inherent vs. Residual:** _Inherent_ = Bewertung **vor** Maßnahmen, _Residual_ = Bewertung **nach** Umsetzung von Kontrollen  
-- **Lebenszyklus (empfohlen):** _Offen → Geplant → In Arbeit → Mitigiert/Archiviert_
+- **Schutzziele:** Auswirkung auf Vertraulichkeit, Integrität und Verfügbarkeit (Karte „CIA-Auswirkung“ am Risiko)  
+- **Initiales Risiko vs. Restrisiko:** _Initiales Risiko_ = Bewertung **vor** Maßnahmen, _Restrisiko_ = Bewertung **nach** Umsetzung der Maßnahmen  
+- **Status:** Kopexa leitet den Status automatisch ab (_Handlungsbedarf_, _Aktiv_, _Archiviert_), siehe [Status](./status.mdx)
 
-### Impact (Beispielskala 1–5)
+Bewertet wird in einer **5×5-Matrix**: Wahrscheinlichkeit und Konsequenz haben je fünf Stufen (1 bis 5). Der Risikowert ist das Produkt beider Werte (1 bis 25).
+
+### Konsequenz (1–5)
 
 | Stufe        | Beschreibung                                | Geschäftliche Folgen              |
 |--------------|---------------------------------------------|-----------------------------------|
 | 5 Kritisch   | existenzbedrohend, aufsichtsrechtlich gravierend | Betriebsunterbrechung, hohe Bußgelder |
 | 4 Hoch       | erheblicher Schaden                         | Umsatz-/Reputationsverlust        |
-| 3 Mittel     | merklicher, beherrschbarer Schaden          | temporäre Störung                 |
-| 2 Niedrig    | begrenzter Schaden                          | geringe Auswirkung                 |
-| 1 Sehr niedrig | kaum spürbar                             | vernachlässigbar                   |
+| 3 Moderat    | merklicher, beherrschbarer Schaden          | temporäre Störung                 |
+| 2 Gering     | begrenzter Schaden                          | geringe Auswirkung                 |
+| 1 Unbedeutend | kaum spürbar                               | vernachlässigbar                   |
 
-### Likelihood (Beispielskala 0,5–4)
+### Wahrscheinlichkeit (1–5)
 
-| Stufe        | Wahrscheinlichkeit | Erwartung      |
-|--------------|-------------------|----------------|
-| 4 Sehr hoch  | > 90 %            | nahezu sicher  |
-| 3 Hoch       | 70–90 %           | wahrscheinlich |
-| 2 Mittel     | 30–70 %           | möglich        |
-| 1 Niedrig    | 10–30 %           | eher selten    |
-| 0.5 Sehr niedrig | < 10 %       | unwahrscheinlich |
+| Stufe                   | Erwartung      |
+|-------------------------|----------------|
+| 5 Sehr wahrscheinlich   | nahezu sicher  |
+| 4 Wahrscheinlich        | wahrscheinlich |
+| 3 Möglich               | möglich        |
+| 2 Gering                | eher selten    |
+| 1 Sehr gering           | unwahrscheinlich |
 
-> **Score = Impact × Likelihood** → typischer Bereich **1–20**.  
-> Schwellenwerte für Kritisch/Hoch/Mittel/Niedrig legt ihr teamweit fest.
+Die Beschreibungen sind Orientierung. In Kopexa wählst du die Stufe mit ihrem Namen aus der Matrix.
+
+### Risikostufen
+
+| Risikowert | Stufe in Kopexa |
+|------------|-----------------|
+| 20–25 | E - Kritisch |
+| 15–19 | D - Hoch |
+| 9–14 | C - Mittel |
+| 4–8 | B - Niedrig |
+| 1–3 | A - Sehr gering |
+
+> **Risikowert = Wahrscheinlichkeit × Konsequenz** → Bereich **1–25**.  
+> Die Stufen A bis E sind fest vorgegeben. Wie viel Restrisiko ihr tragen wollt, legt ihr je Risikokategorie als **Risikotoleranz** (1 bis 25) fest. Liegt das Restrisiko darüber, zeigt Kopexa „Toleranz überschritten“.
 
 ## Behandlung (Treatment)
 
-- **Mitigate** – Maßnahmen einführen/verbessern (Patch, Härtung, MFA, Prozess)  
-- **Transfer** – Risiko auslagern (Vertrag/Versicherung)  
-- **Avoid** – Risikoquelle eliminieren (Service abschalten)  
-- **Accept** – bewusst akzeptieren (mit Begründung & Frist)  
+- **Mindern** – Maßnahmen einführen/verbessern (Patch, Härtung, MFA, Prozess)  
+- **Übertragen** – Risiko auslagern (Vertrag/Versicherung)  
+- **Vermeiden** – Risikoquelle eliminieren (Service abschalten)  
+- **Akzeptieren** – bewusst akzeptieren (mit Begründung & Frist)  
 
-Mehrere Treatments lassen sich kombinieren.  
+Für Chancen gibt es die Strategien **Ausschöpfen**, **Verbessern**, **Teilen** und **Akzeptieren**. Pro Risiko wählst du eine Strategie und begründest sie.  
 **Best Practice:** Jede Behandlung erzeugt mindestens ein **Aufgabe** (Owner, Fälligkeit) und verlinkt **Nachweis** (z. B. Config-PR, Scan-Report). Danach **Restrisiko** neu bewerten.
 
 ## Praxisbeispiel
 
 **Titel:** Ungepatchter VPN-Gateway erlaubt veraltete TLS-Cipher  
 **Kontext:** Edge-VPN `vpn-gw-01` akzeptiert schwache Cipher → Gefahr für Datenabfluss.  
-**Initial:** Likelihood _möglich_, Impact _moderat_ → Score ca. 9 (Mittel)  
-**Treatment:** Mitigate – TLS ≥ 1.2 erzwingen, schwache Cipher deaktivieren, Forward Secrecy  
+**Initial:** Wahrscheinlichkeit _Möglich_ (3), Konsequenz _Moderat_ (3) → Risikowert 9 (C - Mittel)  
+**Behandlung:** Mindern – TLS ≥ 1.2 erzwingen, schwache Cipher deaktivieren, Forward Secrecy  
 **Aufgaben:** „TLS-Konfiguration härten“, Owner NetSec, Due +14 Tage  
 **Nachweis:** PR #842 (Config), sslyze/Nmap-Report nach Änderung  
 **Residual:** nach Umsetzung neu bewerten (i. d. R. 1–2 Stufen niedriger)
 
 ## Integration in Kopexa
 
+
+<YouTube id="isnA5Vzrh00" title="Risiken in Kopexa anlegen und bewerten, mit Vorlagen und Heatmap" />
 - **Assets:** betroffene Systeme/Daten referenzieren (Inventar)  
 - **Kontrollen:** passende Kontrollen zuordnen, Wirksamkeit prüfen  
 - **Dokumente & Nachweis:** Policies, Reports, Freigaben versioniert ablegen  
 - **Aufgaben:** Maßnahmen planen & Fortschritt im Board verfolgen  
-- **Reviews:** Überprüfungsintervall (z. B. quartalsweise bei High-Risiken) setzen
+- **Reviews:** Überprüfungsintervall (z. B. vierteljährlich bei hohen Risiken) setzen
 
 ## Risiko anlegen (How-to)
 
-Eine Schritt-für-Schritt-Anleitung mit Screenshots (leere Liste, Create-Drawer, Detailseite) findest du hier:  
+Eine Schritt-für-Schritt-Anleitung (Anlegen aus dem Katalog oder von Hand, Bewertung auf der Detailseite) findest du hier:  
 👉 [**Risiko anlegen**](./create-guide.mdx)
 
 Viele Risiken auf einmal, zum Beispiel aus einer Excel-Liste, legst du per CSV an:  
