@@ -12,6 +12,25 @@ Mit dem **Datenexport** lädst du alle Daten und Dateien eines Space gebündelt 
 
 ![Datenexport eines Space](./images/space-export.png)
 
+## Wer einen Export starten darf
+
+Einen Export startest du als **Mitglied** oder **Admin** des Space. Admins und Owner der Organisation sind automatisch Admin in jedem Space und dürfen deshalb ebenfalls exportieren.
+
+| Rolle | Export starten |
+|-------|----------------|
+| Space-Admin, Organisations-Admin oder -Owner | Ja |
+| Space-Mitglied | Ja |
+| Betrachter (nur Lesen) | Nein |
+| Partner, die den Space über ihre Partnerorganisation verwalten | Nein |
+| API-Token mit Schreibzugriff | Ja |
+| API-Token nur mit Lesezugriff | Nein |
+
+Fehlt dir die Berechtigung, siehst du die Schaltfläche **Export starten** nicht.
+
+<Callout title="Warum Partner ausgeschlossen sind">
+Ein Export bündelt den ganzen Space in einer einzigen Datei, einschließlich Namen und E-Mail-Adressen aller Mitglieder. Deshalb dürfen Partner, die über ihre Partnerorganisation Admin-Rechte im Space haben, keinen Export starten. Ihre übrigen Rechte im Space bleiben davon unberührt.
+</Callout>
+
 ## Export starten
 
 Über **Export starten** stößt du einen neuen Export an. Du bekommst eine kurze Bestätigung, dass der Export gestartet wurde. Je nach Datenmenge dauert die Erstellung eine Weile.
