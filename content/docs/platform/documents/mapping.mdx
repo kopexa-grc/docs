@@ -16,31 +16,35 @@ Das bedeutet: **Verantwortlichkeiten setzen, Verknüpfungen herstellen, Reviewzy
 
 ## Mapping: Verknüpfungen herstellen
 
-In der Published-Ansicht eines Dokuments kannst du folgende Relationen setzen:
+In der Detailansicht eines Dokuments legst du rechts unter **Details** fest, wer **verantwortlich** ist. Darunter, unter **Verknüpfungen**, setzt du folgende Relationen:
 
-- **Verantwortliche (Owner):** Wer ist fachlich für Inhalt & Pflege verantwortlich?
-- **Abteilungen:** Welche Abteilungen/Org-Einheiten sind betroffen?
+- **Als Nachweis verwendet:** Für welche Maßnahmen belegt das Dokument die Umsetzung?
+- **Kontrollen:** Welche Anforderungen deckt das Dokument ab? Kontrollen verknüpfst du nicht direkt, sie ergeben sich aus den Maßnahmen, für die das Dokument Nachweis ist.
+- **Findings:** Welche Feststellungen betreffen das Dokument?
 - **Assets:** Auf welche Systeme oder Daten bezieht sich das Dokument?
-- **Kontrollen (Kontrollen):** Welche Maßnahmen/Nachweise deckt das Dokument ab?
 - **Risiken:** Welche Risiken werden adressiert?
-- **Lieferanten (Lieferanten):** Falls z. B. AVVs oder Supplier-Policies betroffen sind.
+- **Lieferanten:** Falls z. B. AVVs oder Supplier-Policies betroffen sind.
+- **Prozesse:** In welchen Abläufen gilt das Dokument?
+- **Verarbeitungstätigkeiten** und **Vorfälle:** Bezug zu Datenschutz und Sicherheitsvorfällen.
 
 <Mermaid
   chart={`
 graph TD
-    P[Veröffentlichtes Dokument] --> M[Mapping setzen]
-    M --> O[Owner]
-    M --> BU[Abteilungen]
+    P[Veröffentlichtes Dokument] --> M[Verknüpfungen setzen]
+    M --> O[Verantwortlich]
+    M --> MA[Maßnahmen als Nachweis]
+    MA --> CO[Kontrollen]
     M --> AS[Assets]
-    M --> CO[Kontrollen]
     M --> RI[Risiken]
     M --> VE[Lieferanten]
+    M --> PR[Prozesse]
     P -.-> EV[Als Nachweis in Audits nutzen]
 
     %% Reviewzyklus
-    P --> RC[Reviewzyklus: Intervall, Nächste Überprüfung, Reviewer]
-    RC --> RF[Review fällig]
-    RF --> ND[Neuer Draft starten]
+    P --> RC[Überprüfung: Intervall, Nächste Überprüfung, Überprüfer]
+    RC --> RF[Fällig: Aufgabe Überprüfung ausstehend]
+    RF -->|Genehmigen| P
+    RF -->|Änderungen nötig| ND[Neue Version erstellen]
     ND --> RW[Review & Freigabeprozess]
     RW --> P
 
@@ -48,11 +52,12 @@ graph TD
     style P fill:#ecfdf5,stroke:#34d399,stroke-width:1px
     style M fill:#f1f5f9,stroke:#94a3b8,stroke-width:1px
     style O fill:#eef2ff,stroke:#6366f1,stroke-width:1px
-    style BU fill:#eef2ff,stroke:#6366f1,stroke-width:1px
+    style MA fill:#eef2ff,stroke:#6366f1,stroke-width:1px
     style AS fill:#eef2ff,stroke:#6366f1,stroke-width:1px
     style CO fill:#eef2ff,stroke:#6366f1,stroke-width:1px
     style RI fill:#eef2ff,stroke:#6366f1,stroke-width:1px
     style VE fill:#eef2ff,stroke:#6366f1,stroke-width:1px
+    style PR fill:#eef2ff,stroke:#6366f1,stroke-width:1px
     style EV fill:#fff7ed,stroke:#fb923c,stroke-width:1px,stroke-dasharray: 5 3
     style RC fill:#e0f2fe,stroke:#38bdf8,stroke-width:1px
     style RF fill:#e0f2fe,stroke:#38bdf8,stroke-width:1px
@@ -63,37 +68,40 @@ graph TD
 
 
 <Callout title="Best Practice">
-Jede Policy sollte mindestens einem Owner, einer Abteilung und passenden Kontrollen zugeordnet sein.
+Jede Policy sollte einen Verantwortlichen haben und als Nachweis an passenden Maßnahmen hängen.
 </Callout>
 
 ## Reviewzyklen planen
 
 Policies müssen regelmäßig überprüft werden – Inhalte können veralten.  
-In Kopexa kannst du **Reviewintervalle direkt am Dokument setzen**:
+In Kopexa planst du die Überprüfung rechts in der Karte **Überprüfung** des Dokuments. Über das Zahnrad legst du Intervall und Überprüfer fest:
 
-- **Intervall:** z. B. jährlich, halbjährlich, quartalsweise.
-- **Nächste Überprüfung:** automatisch berechnet.
-- **Reviewer:** wer überprüft die Policy?
-- **Letzte Überprüfung:** Historie sichtbar.
+- **Überprüfungsintervall:** Monatlich, Vierteljährlich, Zweimal jährlich, Jährlich oder Nie.
+- **Nächste Überprüfung:** automatisch aus dem Intervall berechnet.
+- **Überprüfer:** wer überprüft die Policy?
+- **Letzte Überprüfung:** wann zuletzt genehmigt wurde.
+- **Status:** Ausstehend, Genehmigt, Überfällig, Änderungen angefordert oder Nicht geplant.
 
-Falls beim Review Änderungen notwendig sind:  
-- Neue Draft-Version starten.  
-- Erneut durch Review-Workflow führen.
+Rund 30 Tage vor dem Termin (bei monatlichem Intervall 14 Tage) setzt Kopexa den Status auf **Ausstehend** und legt am Dokument die Aufgabe **„Überprüfung ausstehend“** an. Ist der Termin verstrichen, steht der Status auf **Überfällig**.
+
+Der Überprüfer entscheidet in der Karte:
+
+- **Genehmigen:** Die veröffentlichte Fassung gilt weiter, die nächste Überprüfung wird neu berechnet. Das geht erst, wenn eine Version veröffentlicht ist.
+- **Ablehnen:** Der Status steht auf **Änderungen angefordert**. Die Änderungen machst du in einer neuen Version, die wieder durch den [Review-Workflow](./review.mdx) läuft.
 
 
 ---
 
 ## Beispiel: Review & Mapping
 
-1. Published-Dokument „ISMS Policy“:
-   - Owner: ISB
-   - BU: Management
+1. Veröffentlichtes Dokument „ISMS Policy“:
+   - Verantwortlich: ISB
    - Assets: Cloud-Cluster, GitHub
-   - Kontrollen: ISO 27001 A.5.1 Policies for Information Security
+   - Als Nachweis für eine Maßnahme, darüber verknüpft mit ISO 27001 A.5.1 Policies for Information Security
    - Risiken: „Unklare Sicherheitsrichtlinien“
 
-2. Reviewzyklus: jährlich, Reviewer = ISB  
-3. Bei Review festgestellt: Inhalte veraltet → Draft V2 gestartet, neu freigegeben.
+2. Überprüfung: jährlich, Überprüfer = ISB  
+3. Bei der Überprüfung festgestellt: Inhalte veraltet. Neue Version erstellt, überarbeitet und neu freigegeben.
 
 ---
 
@@ -107,7 +115,7 @@ Falls beim Review Änderungen notwendig sind:
 
 ## Best Practices
 
-- Mapping möglichst vollständig pflegen (Owner, Assets, Kontrollen, Risiken).
+- Verknüpfungen möglichst vollständig pflegen (Verantwortlich, Maßnahmen, Assets, Risiken, Prozesse).
 - Reviewzyklen realistisch festlegen (nicht zu lang, nicht zu kurz).
 - Änderungen und Reviews dokumentieren (Audit-Trail).
 
