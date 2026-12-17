@@ -4,7 +4,7 @@ description: Umsetzung der EU NIS2-Anforderungen und Kontrollen in Kopexa
 ---
 
 Die **NIS2-Richtlinie (EU 2022/2555)** verschärft die Anforderungen an Cybersicherheit für Unternehmen aus kritischen und wichtigen Sektoren in der EU.  
-Sie löst NIS1 ab und muss bis Oktober 2024 in nationales Recht umgesetzt werden.
+Sie löst NIS1 ab und musste bis 17. Oktober 2024 in nationales Recht umgesetzt werden.
 
 ## Wer ist betroffen?
 
@@ -23,7 +23,7 @@ NIS2 definiert 10 Themenfelder (Art. 21 NIS2). Die wichtigsten:
 
 1. **Governance & Policies**  
 2. **Risikomanagement & Security Measures**  
-3. **Incident Response & Reporting** (Meldung binnen 24h/72h)  
+3. **Incident Response & Reporting** (Frühwarnung binnen 24h, Meldung binnen 72h, Abschlussbericht nach einem Monat)  
 4. **Business Continuity & DRP**  
 5. **Supply-Chain Security**  
 6. **Zugriffsmanagement & MFA**  
@@ -39,13 +39,13 @@ NIS2 definiert 10 Themenfelder (Art. 21 NIS2). Die wichtigsten:
 | NIS2-Anforderung | Kopexa-Modul/Funktion |
 |------------------|-----------------------|
 | Sicherheitsrichtlinien & Management-Zuständigkeit | Dokumente (Policies) + Review-Zyklus + Owner |
-| Risikoanalyse & Behandlung | Risiko-Modul + Risiko-Matrix + Kontrollen + Work Items |
-| Incident Handling (24h/72h Meldung) | Incident-Module + Vorfallsregister (Work Items) |
-| BC/DR-Plan & Backup | Dokument + Work Items + Kontrollen (Backup-Test) |
-| Lieferkettensicherheit | Vendor-Assets + Risikobewertung + Nachweise |
+| Risikoanalyse & Behandlung | Risiko-Modul + Risiko-Matrix + Maßnahmen + Aufgaben |
+| Incident Handling (24h/72h Meldung) | Vorfälle mit Meldefristen (Regelwerk NIS2: Frühwarnung, Meldung, Abschlussbericht) |
+| BC/DR-Plan & Backup | Dokument + Aufgaben + Maßnahmen (Backup-Test) |
+| Lieferkettensicherheit | Lieferanten + Fragebögen + Verträge + Risikobewertung |
 | Zugriffsmanagement & MFA | Asset-Modul + Access-Policy + MFA-Kontrolle |
-| Awareness & Schulungen | Dokument (Policy) + Trainings-Modul + Nachweis |
-| Kontinuierliche Überwachung | Audit-Work Items + Kontroll-Reviews + Reports |
+| Awareness & Schulungen | Dokument (Policy) + Nachweis, Aufgaben für Mitarbeitende über den Workforce Hub (separat gebucht) |
+| Kontinuierliche Überwachung | Audits + Feststellungen + Reviews der Nachweise |
 
 ---
 
@@ -99,18 +99,21 @@ graph LR
 
 ### Risikomanagement
 - Risiken ins Modul eintragen
-- Bewertungs-Skalen (Impact × Likelihood)
-- Maßnahmen als Work Items, z. B. „MFA einführen“
+- Bewertung nach Wahrscheinlichkeit × Konsequenz
+- Maßnahmen verknüpfen, z. B. „MFA einführen“, konkrete Schritte als Aufgaben
 
 ### Incident Response
 - IR-Plan als Dokument
-- Meldungspflicht 24h: Work Item „Incident gemeldet“
-- Nachweis: Incident-Report PDF
+- Vorfälle unter **Compliance → Vorfälle** erfassen. Jeder offene Vorfall läuft durch die eingeschalteten Regelwerke. Vorbelegt sind **DSGVO** und **NIS2** (eingeschaltet) sowie **DORA** (ausgeschaltet). Eigene Regelwerke, etwa für Meldungen an Versicherer oder Konzern, legst du zusätzlich an.
+- In der Vorbelegung greift das Regelwerk NIS2 ab Schweregrad **Hoch** und fragt dann „Ist es ein erheblicher Sicherheitsvorfall?“. Solange die Frage offen ist, laufen die Fristen. Ein „Nein“ verlangt eine Begründung und beendet die NIS2-Fristen für diesen Vorfall.
+- Fristen nach NIS2 (§ 32 Abs. 1 BSIG): **Frühwarnung** 24 Stunden und **Meldung** 72 Stunden nach Kenntnis, **Abschlussbericht** einen Monat nach der Meldung.
+- Jede Frist zählt am Vorfall im Reiter **Meldefristen** herunter. Verantwortliche und Vertretung bekommen vorher eine Erinnerung per E-Mail.
+- Hast du gemeldet, markierst du die Frist als erledigt. Die Meldung selbst gibst du beim BSI ab, Kopexa erzeugt und versendet keine Meldung.
 
 ### Lieferkettensicherheit
-- Vendor Assets anlegen (AWS, MS Azure)
-- Nachweise (ISO-Zertifikat) hochladen
-- Jährliche Vendor-Review Work Items
+- Lieferanten anlegen (z. B. AWS, MS Azure)
+- Lieferanten per Fragebogen bewerten, Verträge mit Fristen am Lieferanten führen
+- Jährliche Lieferanten-Reviews als wiederkehrende Aufgaben
 
 ---
 
@@ -131,14 +134,14 @@ graph LR
 
 ## Audit & Nachweispflichten
 
-- **Meldepflicht:** 24h Frühwarnung, 72h Meldung mit Details
+- **Meldepflicht:** 24h Frühwarnung, 72h Meldung mit erster Bewertung, Abschlussbericht einen Monat nach der Meldung
 - **Dokumentation:** alle Policies, Tests, Incidents
 - **Aufbewahrung:** Audit-Logs & Nachweise revisionssicher
 
 Kopexa bietet hierfür:
 - Versionierung aller Dokumente
-- Audit-Trail (Wer hat was wann geändert)
-- Reports für Audits (Export als PDF)
+- Zeitverlauf je Vorfall (Vorfall, Entdeckung, Erfassung, erledigte Meldungen, Lösung)
+- Auditberichte als PDF
 
 ---
 
@@ -152,4 +155,4 @@ Kopexa bietet hierfür:
 ---
 
 > **Hinweis:** NIS2-Kontrollen sind in Kopexa bereits als Framework verfügbar.  
-> Du kannst sie aktivieren und mit bestehenden Prozessen mappen.
+> Du startest sie als Programm. Vorhandene Maßnahmen aus dem Kopexa-Katalog werden dabei mit den passenden Kontrollen verknüpft.

@@ -7,11 +7,11 @@ description: In 15 Minuten zum ersten dokumentierten Risiko mit Kontrolle und Ma
 Am Ende dieses Tutorials hast du:
 - Eine Organisation mit verifizierter Domain
 - Einen Space für dein Team
-- Ein Framework (ISO 27001) aktiviert
+- Ein Programm für ISO 27001 angelegt
 - Dein erstes Risiko dokumentiert
-- Einen Kontrolle zugewiesen
 - Eine Maßnahme angelegt (wie du die Kontrolle umsetzt)
-- Nachweis hochgeladen
+- Eine Kontrolle zugewiesen
+- Einen Nachweis hinterlegt
 
 ## Voraussetzungen
 
@@ -26,13 +26,13 @@ Nach dem Login landest du im Onboarding. Gib die Daten deiner Organisation ein:
 
 | Feld | Beispiel |
 |------|----------|
-| Name | Mustermann GmbH |
-| Slug | mustermann-gmbh |
+| Organisationsname | Mustermann GmbH |
+| URL-Slug | mustermann-gmbh |
 | Branche | IT-Dienstleistungen |
 
-Der Slug wird Teil deiner URL: `app.kopexa.com/mustermann-gmbh`
+Der Slug wird Teil deiner URL: `app.kopexa.com/o/mustermann-gmbh`
 
-Klicke **Create Organisation**.
+Klicke **Organisation erstellen**.
 
 ---
 
@@ -40,20 +40,15 @@ Klicke **Create Organisation**.
 
 Damit dein Team sich per SSO anmelden kann, musst du deine Domain verifizieren.
 
-1. Gehe zu **Settings → Domains**
-2. Klicke **Add Domain**
+1. Gehe in den Einstellungen deiner Organisation zu **Domains**
+2. Klicke **Domain hinzufügen**
 3. Gib deine Domain ein: `mustermann-gmbh.de`
-4. Kopexa zeigt dir einen TXT-Record:
-
-```
-_kopexa-verification.mustermann-gmbh.de  TXT  "kopexa-verify=abc123xyz"
-```
-
-5. Füge diesen Record bei deinem DNS-Provider hinzu (Cloudflare, AWS Route53, etc.)
-6. Warte 1-5 Minuten, dann klicke **Verify**
+4. Kopexa zeigt dir einen DNS-TXT-Eintrag
+5. Füge diesen Eintrag bei deinem DNS-Provider hinzu (Cloudflare, AWS Route53, etc.)
+6. Kopexa prüft den Eintrag selbst. Wenn du nicht warten willst, klicke **Jetzt prüfen**
 
 <Callout type="info">
-DNS-Propagation kann bis zu 24 Stunden dauern. In der Praxis sind es meist wenige Minuten.
+DNS-Propagation kann bis zu 24 Stunden dauern. In der Praxis sind es meist wenige Minuten. Details findest du unter [Domains einrichten](./organization/domains/setup.mdx).
 </Callout>
 
 ---
@@ -62,7 +57,7 @@ DNS-Propagation kann bis zu 24 Stunden dauern. In der Praxis sind es meist wenig
 
 Spaces trennen Arbeitsbereiche. Für den Start reicht ein Space.
 
-1. Klicke **Spaces → New Space**
+1. Klicke **Space erstellen**
 2. Fülle aus:
 
 | Feld | Beispiel |
@@ -70,24 +65,26 @@ Spaces trennen Arbeitsbereiche. Für den Start reicht ein Space.
 | Name | Hauptunternehmen |
 | Beschreibung | ISMS für die Mustermann GmbH |
 
-3. Klicke **Create Space**
+3. Klicke **Space erstellen**
 
 Du wirst automatisch in den neuen Space weitergeleitet.
 
 ---
 
-## 4. Framework aktivieren
+## 4. Programm für ISO 27001 anlegen
 
-Jetzt aktivierst du ISO 27001 als Basis für deine Kontrollen.
+Ein Programm arbeitet ein Framework für einen Zeitraum ab, zum Beispiel ISO 27001 bis zur Zertifizierung. Das Framework wählst du beim Anlegen des Programms.
 
-1. Im Space: **Settings → Frameworks**
-2. Finde **ISO 27001:2022** in der Liste
-3. Klicke **Activate**
+1. Im Space: **Governance → Programme**
+2. Klicke **Erstellen**
+3. Wähle unter **Framework** den Eintrag **ISO 27001 2022**. Der Name des Programms füllt sich automatisch, du kannst ihn ändern.
+4. Lege **Startdatum** und **Enddatum** fest
+5. Klicke **Erstellen**
 
-Kopexa importiert jetzt alle Annex-A-Kontrollen. Das dauert wenige Sekunden.
+Kopexa übernimmt die Kontrollen des Frameworks ins Programm. Das dauert wenige Sekunden.
 
 <Callout type="info">
-Du kannst später weitere Frameworks aktivieren (NIS2, DSGVO, TISAX®). Die Kontrollen werden automatisch gemappt, wo sie sich überschneiden.
+Weitere Frameworks (NIS2, DSGVO, TISAX®) startest du später als eigene Programme. Hast du Maßnahmen aus dem Kopexa-Katalog übernommen, verknüpft Kopexa sie dabei mit den passenden Kontrollen des neuen Frameworks.
 </Callout>
 
 ---
@@ -96,19 +93,19 @@ Du kannst später weitere Frameworks aktivieren (NIS2, DSGVO, TISAX®). Die Kont
 
 Bevor du Risiken bewertest, brauchst du ein Asset. Starte mit etwas Konkretem.
 
-1. Gehe zu **Inventory → Assets**
-2. Klicke **New Asset**
+1. Gehe zu **Organisation → Assets**
+2. Klicke **Asset hinzufügen**
 3. Fülle aus:
 
 | Feld | Beispiel |
 |------|----------|
 | Name | Produktionsserver |
-| Typ | Server |
+| Art | Hardware |
 | Beschreibung | Linux-Server für Kundenprojekte |
-| Owner | IT-Abteilung |
-| Kritikalität | Hoch |
 
-4. Klicke **Create**
+4. Klicke **Erstellen**
+
+Verantwortliche und Kritikalität pflegst du danach auf der Detailseite des Assets.
 
 ---
 
@@ -116,78 +113,82 @@ Bevor du Risiken bewertest, brauchst du ein Asset. Starte mit etwas Konkretem.
 
 Jetzt dokumentierst du ein Risiko für dieses Asset.
 
-1. Gehe zu **Risiken → New Risk**
+1. Gehe zu **Compliance → Risiken** und klicke **Risiko hinzufügen**
 2. Fülle aus:
 
 | Feld | Wert |
 |------|------|
+| Risikotyp | Gefahr |
 | Titel | Unauthorisierter Zugriff auf Produktionsserver |
-| Beschreibung | Angreifer könnten durch gestohlene Credentials oder ungepatchte Schwachstellen Zugriff erlangen |
-| Asset | Produktionsserver (aus Dropdown wählen) |
-| Kategorie | Vertraulichkeit |
+| Kontext | Produktionsserver (Asset suchen und auswählen) |
+| Verantwortlicher | Max Mustermann |
 
-3. Bewerte das Risiko:
+3. Klicke **Risiko erstellen** und öffne das Risiko
+4. Ergänze die Beschreibung: „Angreifer könnten durch gestohlene Credentials oder ungepatchte Schwachstellen Zugriff erlangen“
+5. Bearbeite im Reiter **Allgemein** die Karte **Initiales Risiko**, wähle die Werte und klicke **Speichern**:
 
 | Dimension | Wert | Begründung |
 |-----------|------|------------|
-| **Impact** | Hoch (4) | Kundendaten betroffen, Reputationsschaden |
-| **Likelihood** | Mittel (3) | Server ist exponiert, aber grundlegend gehärtet |
+| **Wahrscheinlichkeit** | Möglich (3) | Server ist exponiert, aber grundlegend gehärtet |
+| **Konsequenz** | Hoch (4) | Kundendaten betroffen, Reputationsschaden |
 
-Die Risikomatrix zeigt: **Risikowert 12** (Hoch)
-
-4. Klicke **Create**
+Der Risikowert ist das Produkt beider Werte: **12**
 
 ---
 
-## 7. Kontrolle zuweisen
+## 7. Maßnahme anlegen
 
-Jetzt verknüpfst du das Risiko mit einem passenden Kontrolle aus ISO 27001.
+Jetzt erstellst du eine Maßnahme, die beschreibt, **wie** du das Risiko senkst.
 
 1. Öffne das eben erstellte Risiko
-2. Gehe zum Tab **Kontrollen**
-3. Klicke **Link Kontrolle**
-4. Suche nach "access" oder "Zugriff"
-5. Wähle **A.9.2.1 - User registration and de-registration**
-6. Klicke **Link**
-
-Die Kontrolle definiert das **Was** – die Anforderung aus dem Framework.
-
----
-
-## 8. Maßnahme anlegen
-
-Jetzt erstellst du eine Maßnahme (Kontrolle Implementation), die beschreibt **wie** du die Kontrolle umsetzt.
-
-1. Öffne das verknüpfte Kontrolle
-2. Gehe zum Tab **Maßnahmen**
-3. Klicke **Neue Maßnahme**
+2. Gehe zum Reiter **Maßnahmen**
+3. Klicke **Maßnahmen verknüpfen** und dann **Maßnahme erstellen**
 4. Fülle aus:
 
 | Feld | Wert |
 |------|------|
-| Titel | Zentrales User-Management via Active Directory |
+| Name | Zentrales User-Management via Active Directory |
 | Beschreibung | Alle Benutzerkonten werden über AD verwaltet. Onboarding/Offboarding erfolgt via Ticket-System mit 4-Augen-Prinzip. |
-| Status | Partially Implemented |
-| Owner | Max Mustermann |
-| Fälligkeit | In 30 Tagen |
+| Verantwortlich | Max Mustermann |
+| Implementierungsdatum | In 30 Tagen |
 
-5. Klicke **Create**
+5. Klicke **Erstellen**
+
+Einen Status setzt du nicht von Hand. Kopexa leitet den Status der Maßnahme aus ihren Nachweisen ab: Ohne Nachweis steht sie auf **Nicht wirksam**. Mehr dazu unter [Maßnahmen](/platform/compliance/control-implementations).
+
+---
+
+## 8. Kontrolle zuweisen
+
+Jetzt verknüpfst du die Maßnahme mit der passenden Kontrolle aus ISO 27001.
+
+1. Öffne die Maßnahme
+2. Gehe zum Reiter **Kontrollen**
+3. Klicke **Kontrollen verknüpfen**
+4. Suche nach „Identität“
+5. Wähle **A.5.16 Identitätsmanagement** aus deinem ISO-27001-Programm
+
+Die Kontrolle definiert das **Was**, die Anforderung aus dem Framework.
 
 <Callout type="info">
-**Kontrolle vs. Maßnahme:** Die Kontrolle sagt "Benutzerregistrierung muss kontrolliert erfolgen" (Was). Die Maßnahme sagt "Wir nutzen AD mit Ticket-basiertem Onboarding" (Wie).
+**Kontrolle vs. Maßnahme:** Die Kontrolle verlangt, dass Identitäten über ihren Lebenszyklus verwaltet werden (Was). Die Maßnahme sagt „Wir nutzen AD mit Ticket-basiertem Onboarding“ (Wie). A.5.16 ersetzt in ISO 27001:2022 die frühere Kontrolle A.9.2.1 zur Benutzerregistrierung.
 </Callout>
 
 ---
 
-## 9. Nachweis hochladen
+## 9. Nachweis hinterlegen
 
-Zum Schluss dokumentierst du, dass die Maßnahme umgesetzt ist.
+Zum Schluss belegst du, dass die Maßnahme umgesetzt ist.
 
-1. In der Maßnahme: Tab **Nachweis**
-2. Klicke **Add Nachweis**
-3. Wähle eine Datei (z.B. Screenshot deiner AD-Konsole oder Onboarding-Ticket)
-4. Beschreibung: "AD User-Management Stand Q1 2025"
-5. Klicke **Upload**
+1. In der Maßnahme: Bereich **Nachweise**
+2. Klicke **Nachweis verknüpfen** und dann **Neuen Nachweis erstellen**
+3. Wähle, was du als Nachweis hinterlegst:
+   - **Dokument:** ein vorhandenes Dokument verknüpfen oder eine Datei hochladen, z. B. einen Screenshot deiner AD-Konsole. Die Gültigkeit folgt dem Review des Dokuments.
+   - **URL:** auf eine externe Quelle verweisen, z. B. das Onboarding-Ticket. Der Nachweis hat einen eigenen Überprüfungszeitraum.
+   - **Platzhalter:** nur einen Namen festhalten, der Beleg folgt später (Status **Beleg fehlt**).
+4. Gib einen Namen ein, z. B. „AD User-Management Stand Q1 2025“, und speichere
+
+Sind alle Nachweise der Maßnahme gültig, steht sie auf **Wirksam**. Der Status der Kontrolle (**Umgesetzt**, **Teilweise umgesetzt**) ergibt sich aus ihren Maßnahmen.
 
 ---
 
@@ -197,16 +198,16 @@ Du hast jetzt:
 
 - ✓ Eine Organisation mit Domain
 - ✓ Einen Space
-- ✓ ISO 27001 aktiviert
+- ✓ Ein Programm für ISO 27001
 - ✓ Ein Asset dokumentiert
-- ✓ Ein Risiko bewertet (Impact × Likelihood)
-- ✓ Einen Kontrolle zugewiesen
+- ✓ Ein Risiko bewertet (Wahrscheinlichkeit × Konsequenz)
 - ✓ Eine Maßnahme angelegt
-- ✓ Nachweis hochgeladen
+- ✓ Eine Kontrolle zugewiesen
+- ✓ Einen Nachweis hinterlegt
 
 Das ist der Kern-Workflow in Kopexa:
 
-**Asset → Risiko → Kontrolle → Maßnahme → Nachweis**
+**Asset → Risiko → Maßnahme → Nachweis**, und die Maßnahme erfüllt die Kontrolle aus deinem Programm.
 
 - **Kontrolle** = Was muss erfüllt werden? (Framework-Anforderung)
 - **Maßnahme** = Wie setzen wir es um? (Konkrete Implementierung)

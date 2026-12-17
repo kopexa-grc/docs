@@ -12,9 +12,10 @@ Unternehmen müssen technische und organisatorische Maßnahmen (TOMs) dokumentie
 - **Rechenschaftspflicht (Art. 5 Abs. 2)** – Nachweis aller Datenschutzmaßnahmen
 - **Verzeichnis von Verarbeitungstätigkeiten (Art. 30)**
 - **Datenschutz-Folgenabschätzung (Art. 35)**
-- **Auftragsverarbeitung (AVV/DPA)**
-- **Betroffenenrechte (DSARs)**
-- **Meldepflichten bei Datenschutzverletzungen**
+- **Auftragsverarbeitung (AVV/DPA, Art. 28)**
+- **Betroffenenrechte (DSARs, Art. 15 bis 22)**
+- **Speicherbegrenzung und Löschung (Art. 5 Abs. 1 lit. e, Art. 17)**
+- **Meldepflichten bei Datenschutzverletzungen (Art. 33)**
 
 ---
 
@@ -22,18 +23,23 @@ Unternehmen müssen technische und organisatorische Maßnahmen (TOMs) dokumentie
 
 | DSGVO Pflicht               | Kopexa Modul                 |
 |-----------------------------|------------------------------|
-| TOMs / Policies             | Kontrollen + Documents + Verarbeitungstätigkeiten          |
-| VVT (Verarbeitungsverzeichnis)| Verarbeitungstätigkeiten |
-| AVVs / Verträge             | Dokumente + Vendor Mapping   |
-| DSFA                        | Risiko-Modul (Privacy Risks) |
-| DSAR Handling               | Work Items + Templates       |
+| TOMs / Policies             | Kontrollen + Maßnahmen + Dokumente |
+| VVT (Verarbeitungsverzeichnis)| [Verarbeitungstätigkeiten](../../platform/privacy/verarbeitungstaetigkeiten.mdx) |
+| AVVs / Verträge             | [Verträge](../../platform/organization/contracts/index.mdx) mit [AVV-Ampel und Drittländern](../../platform/organization/contracts/datenschutz.mdx) am Lieferanten |
+| DSFA                        | [Schwellenwertanalyse](../../platform/privacy/schwellenwertanalyse.mdx) und [DSFA](../../platform/privacy/dsfa.mdx) |
+| DSAR Handling               | Betroffenenanfragen (Datenschutz → Betroffenenanfragen) |
+| Löschfristen                | [Aufbewahrungsrichtlinien](../../platform/privacy/aufbewahrungsrichtlinien.mdx) |
+| Meldung von Datenschutzverletzungen | Vorfälle mit Meldefristen (Regelwerk DSGVO) |
 
 ## Umsetzung in Kopexa
 
-- **Data Assets & Kategorien:** Datenverarbeitungen als Assets mit Zweck, Rechtsgrundlage, Speicherort.
+- **Verarbeitungstätigkeiten:** Dein VVT nach Art. 30 mit Zweck, Rechtsgrundlagen, betroffenen Personen, Empfängern und Lieferanten. Die verarbeiteten Datenkategorien verknüpfst du als Informationswerte. Mehr dazu unter [Datenschutz](../../platform/privacy/index.mdx).
+- **DSFA:** Je Verarbeitungstätigkeit prüft die Schwellenwertanalyse, ob eine DSFA nötig ist. Die DSFA selbst bewertet Risiken aus deinem Risikoregister, ordnet Maßnahmen zu und wird im Vier-Augen-Prinzip freigegeben.
+- **Verträge und AVV:** Den AVV legst du als Vertrag am Lieferanten an. Im Reiter **Datenverarbeitung** des Lieferanten zeigt eine Ampel, ob ein aktiver AVV vorliegt und ob jedes Drittland abgesichert ist, etwa mit Standardvertragsklauseln.
+- **Betroffenenanfragen:** Jede Anfrage mit Anfragetyp (z. B. Auskunft, Datenlöschung, Widerspruch), Status, Identifikation der Person, Fristverlängerung und dem Stand je Verarbeitungstätigkeit.
+- **Aufbewahrungsrichtlinien:** Löschfristen mit Fristbeginn, Dauer und vorgesehener Maßnahme (Löschen oder Anonymisieren) für dein Löschkonzept. Das Löschen selbst geschieht außerhalb von Kopexa.
+- **Datenschutzverletzungen:** Unter **Compliance → Vorfälle** fragt das vorbelegte Regelwerk DSGVO an jedem Vorfall „Sind personenbezogene Daten betroffen?“. Solange die Frage offen ist, läuft die Frist für die Meldung an die Aufsichtsbehörde (72 Stunden ab Kenntnis, Art. 33). Ein „Nein“ verlangt eine Begründung. Die Meldung selbst gibst du außerhalb von Kopexa ab und markierst die Frist danach als erledigt.
 - **Policies:** Datenschutzrichtlinie, Löschkonzept etc. im Dokumenten-Modul.
-- **Risiken:** Privacy-Risiken erfassen und bewerten.
-- **DSAR-Prozess:** Work Items für Anfragen, Nachweis Bearbeitung.
 
 ## Checkliste: DSGVO-Dokumentation
 

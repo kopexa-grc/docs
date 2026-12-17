@@ -5,40 +5,35 @@ description: Überblick über Kopexa-Integrationen – SSO, Datenquellen und Aut
 
 ## Integrationen in Kopexa
 
-Kopexa ist nicht nur eine isolierte Plattform, sondern lässt sich **nahtlos in deine bestehende IT-Landschaft einfügen**.  
-Integrationen helfen dir, **Datenflüsse zu automatisieren**, **Aufgaben zu vereinfachen** und **Compliance-Nachweise direkt aus den genutzten Systemen** zu ziehen.
+Kopexa lässt sich mit Systemen aus deiner IT-Landschaft verbinden.  
+Integrationen holen Daten wie Benutzerkonten, Geräte, Repositories und Schwachstellen **direkt aus den genutzten Systemen** in deinen Space, statt dass du sie von Hand pflegst.
 
 ## Warum sind Integrationen wichtig?
 
-- **Automatisierung statt Handarbeit:** Keine Excel-Listen oder manuelles Copy-Paste – Kopexa zieht Informationen direkt aus deinen Tools.
-- **Audit-Sicherheit:** Verknüpfe Nachweise (z. B. MFA-Status, Benutzerlisten) direkt aus angebundenen Systemen.
-- **Single Source of Truth:** Einheitliche Datenbasis für **Risiken, Kontrollen, Assets und Nachweise**, ohne Inkonsistenzen.
-- **Schnellere Onboardings:** Mit SSO und Directory-Integrationen sind Nutzer automatisch provisioniert und rollenbasiert berechtigt.
+- **Weniger Handarbeit:** Keine Excel-Listen oder manuelles Copy-Paste. Kopexa liest die Daten aus den angebundenen Systemen und synchronisiert sie automatisch etwa alle 30 Minuten.
+- **Aktueller Stand:** Benutzerkonten mit MFA-Status, Geräte, Anwendungen und Schwachstellen kommen aus der Quelle und bleiben aktuell.
+- **Eine Datenbasis:** Die übernommenen Daten landen als **Assets**, **Identitäten** und **Schwachstellen** in deinem Space und lassen sich dort mit Risiken, Maßnahmen und Personen verknüpfen.
 
 ## Was findest du hier?
 
-Dieser Bereich zeigt dir, wie du Kopexa mit wichtigen Systemen verbindest:
+Heute bietet Kopexa diese Integrationen:
 
-- **Identity & Access:**
-  - **SSO & Directory** – z. B. Entra ID (Azure AD), Okta, Keycloak.  
-    Nutzer werden automatisch synchronisiert; SAML-Login für alle Pläne.
-- **Cloud & Infrastruktur:**
-  - Anbindung von **Microsoft 365**, **GitHub**, **AWS/Azure/OVH** für Inventory- und Nachweis-Daten.
-- **Security & Monitoring:**
-  - Import von **Pen-Test-Berichten**, **Vulnerability-Scannern**, **SIEM/Logging-Systemen**.
-- **Vendor & Supply Chain:**
-  - Automatisches Laden von **Zertifikaten**, **AVV**, **Fragebogendaten** über APIs.
-- **Ticketing & Collaboration:**
-  - Sync mit **Jira**, **ServiceNow** oder **Slack/MS Teams** für Work-Items und Benachrichtigungen.
+- **[Microsoft 365 / Entra ID](./microsoft-365/index.mdx):** Benutzer, Gruppen und Rollen mit MFA-Status, Enterprise-Apps, Geräte, Conditional-Access- und Intune-Richtlinien, Secure Score und SharePoint-Sites.
+- **[GitHub](./github/index.mdx):** Organisation, Mitglieder mit 2FA-Status, Teams, Repositories sowie Dependabot-, Code-Scanning- und Secret-Scanning-Warnungen.
+
+Davon getrennt sind diese Anbindungen:
+
+- **Single Sign-On (SSO):** Anmeldung per SAML 2.0 über deinen Identity Provider, zum Beispiel Entra ID, Okta oder Keycloak. Das richtest du auf Organisationsebene unter [Domains](../platform/quickstart/organization/domains/index.mdx) ein.
+- **Eigene Anbindungen:** Über [API-Tokens](../platform/quickstart/api-tokens.mdx) und die GraphQL-API oder über den [MCP-Server](../platform/quickstart/mcp.mdx) verbindest du eigene Werkzeuge mit Kopexa.
 
 ## Wie läuft eine Integration ab?
 
-1. **Wähle die Integration** – z. B. SSO, Inventory oder Vendor-Sync.
-2. **Richte sie in Kopexa ein** – oft nur API-Key/SSO-Metadaten notwendig.
-3. **Mappe die Daten** – z. B. welches Feld im externen System welchem Asset/Kontrolle in Kopexa entspricht.
-4. **Nutze die Daten live** – z. B. MFA-Quoten aus Azure, Zertifikatsstatus aus Vendor-Portalen, Benutzerlisten aus M365.
+1. **Integration wählen:** Öffne in deinem Space **Integrationen** und wähle im **Katalog** den Anbieter aus.
+2. **Verbinden:** Klicke **Verbinden**. Für GitHub installierst du die Kopexa-GitHub-App in deiner Organisation, für Microsoft 365 erteilt ein Entra-ID-Administrator die Berechtigungen (Admin Consent).
+3. **Synchronisieren:** Kopexa holt die Daten automatisch etwa alle 30 Minuten. Mit **Jetzt synchronisieren** startest du einen Lauf sofort.
+4. **Daten nutzen:** Die Detailseite der Integration zeigt Verbindungsstatus, Funktionsstatus und die entdeckten Ressourcen. Die übernommenen Konten verknüpfst du unter **Identitäten** mit Personen, Repositories, Geräte und Apps findest du unter **Assets**, Warnungen unter **Schwachstellen**.
 
 <Callout title="Sicherheit & Datenschutz">
-Alle Integrationen sind **DSGVO-konform**, arbeiten mit **verschlüsselter Übertragung** und **rollenbasiertem Zugriff**.  
-Wir speichern nur die für Compliance relevanten Daten. Du behältst jederzeit die Kontrolle, was angebunden wird.
+Die Integrationen **lesen nur**. Kopexa schreibt keine Änderungen in die angebundenen Systeme.  
+Du entscheidest, was angebunden wird, und kannst eine Verbindung jederzeit trennen.
 </Callout>
