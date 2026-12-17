@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.17.0](https://github.com/kopexa-grc/docs/compare/docs-v1.16.0...docs-v1.17.0) (2026-12-17)
+
+
+### Features
+
+* **docs:** document the space dashboard ([76df511](https://github.com/kopexa-grc/docs/commit/76df5117dc5ae00deee531e7d262ede9e80fa330))
+* **docs:** embed product videos with a click-to-load YouTube player ([8551416](https://github.com/kopexa-grc/docs/commit/85514164bf8b610e2314e3acdf7f09c874dba87a))
+
+
+### Bug Fixes
+
+* describe the NDA approval switch for trust center requests ([8102e93](https://github.com/kopexa-grc/docs/commit/8102e93933ebb2457746cd548786b04824704184))
+* **docs:** align document review, mapping and management with the app ([3cc2c80](https://github.com/kopexa-grc/docs/commit/3cc2c80e14b0ce454d7e0bf6844c2371f9f7c0f9))
+* **docs:** align risk and evidence articles with the app ([3bc1efc](https://github.com/kopexa-grc/docs/commit/3bc1efcdb32bd7782917b7fa2cbbee3c96be8e8e))
+* **docs:** align vendor articles with the app ([6323afc](https://github.com/kopexa-grc/docs/commit/6323afca52b3167b52c845f425b087dc4a137e5c))
+* **docs:** describe the five steps of the BIA wizard and embed chapter videos ([c23125b](https://github.com/kopexa-grc/docs/commit/c23125b748e83a18ca393a024a31b5c566896bc8))
+* **docs:** point GDPR and NIS2 catalogs to the modules, update quickstart and integrations ([fcfee39](https://github.com/kopexa-grc/docs/commit/fcfee39f5714daa60129b8a20588f1b246b94b04))
+
 ## [1.16.0](https://github.com/kopexa-grc/docs/compare/docs-v1.15.1...docs-v1.16.0) (2026-12-02)
 
 
