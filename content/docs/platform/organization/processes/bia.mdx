@@ -39,6 +39,8 @@ Ein Klick öffnet die BIA-Übersicht mit Status, den abgeleiteten Kennzahlen und
 
 ## Einmalige Vorbereitung (Space-Einstellungen)
 
+
+<YouTube id="2mWQH94w79w" title="Skalen, Zeitfenster und Schwelle" start={74} end={179} note="Kapitel 2 aus „Business Impact Analyse in Kopexa“" />
 Bevor du BIAs erstellst, richtet ein **Admin** einmal die Bewertungsgrundlagen im Space ein:
 
 <Path items={[
@@ -67,14 +69,15 @@ Effektive Schwelle einer Dimension = *ihre eigene Stufe, sonst der Space-Standar
 
 ## Der Ablauf (BIA-Assistent)
 
+
+<YouTube id="2mWQH94w79w" title="Eine neue Version im Assistenten" start={423} end={504} note="Kapitel 6 aus „Business Impact Analyse in Kopexa“" />
 Eine neue BIA legst du am Prozess an. Kopexa übernimmt dabei Stammdaten aus dem Prozess (Verantwortlicher, Beschreibung, Zweck), damit du nicht doppelt tippst. Ein **Assistent** führt dich Schritt für Schritt durch die Bearbeitung:
 
 1. **Scoping (Was bewerten wir?):** Verantwortlicher, Hauptaktivitäten, Empfänger der Leistung, Saisonalität und Spitzenzeiten.
 2. **Schadensmatrix** *(der Kern)*: für jede Dimension × jedes Zeitfenster wählst du die passende Skalenstufe. So entsteht ein Bild davon, **wie ein Ausfall über die Zeit eskaliert** (z. B. nach 1 Std noch gering, nach 24 Std existenzbedrohend).
-3. **RPO & MBCO:** tolerierbarer Datenverlust (RPO) und das *Minimum Business Continuity Objective*, also das Mindest-Niveau, auf dem der Prozess im Krisenmodus weiterlaufen muss.
+3. **Wiederanlauf:** tolerierbarer Datenverlust (RPO) und das Notbetriebsniveau (*Minimum Business Continuity Objective*, MBCO), also das Mindest-Niveau, auf dem der Prozess im Krisenmodus weiterlaufen muss.
 4. **BCM-Werte:** Kopexa **schlägt ein MTPD aus der Matrix vor**; du legst das RTO fest. Der Assistent prüft die Plausibilität (RTO darf nie größer als das MTPD sein).
-5. **Ressourcen** *(folgt später)*: was der Prozess zum Wiederanlauf braucht (IT-Systeme, Schlüsselpersonen, Standorte, Dienstleister, Daten).
-6. **Abschluss & Freigabe:** Zusammenfassung, dann Freigeben.
+5. **Freigabe:** Zusammenfassung, dann Einreichen oder Freigeben.
 
 ![BIA-Assistent, Schritt „Schadensmatrix": für jede Dimension × jedes Zeitfenster die passende Skalenstufe](./images/bia-wizard-matrix.png)
 
@@ -82,6 +85,8 @@ Solange die BIA im **Entwurf** ist, kannst du alles frei ändern. Sie zeigt imme
 
 ## Wie wird das MTPD abgeleitet?
 
+
+<YouTube id="2mWQH94w79w" title="Schadensmatrix und tolerierbare Ausfallzeit" start={263} end={344} note="Kapitel 4 aus „Business Impact Analyse in Kopexa“" />
 Kopexa prüft je Zeitfenster, ob **irgendeine** Dimension ihre **effektive Intoleranzschwelle** erreicht (die eigene Dimensionsschwelle, sonst der Space-Standard). Das MTPD ist das **größte Zeitfenster, das noch für alle Dimensionen tolerierbar** ist.
 
 - Ist schon das kleinste Zeitfenster für eine Dimension intolerabel, dann ist das MTPD = 0.
@@ -97,6 +102,8 @@ Die **Kritikalität** ergibt sich daraus, ob eine Dimension ihre effektive Schwe
 
 ## Freigabe-Ablauf (4-Augen oder Self-Approve)
 
+
+<YouTube id="2mWQH94w79w" title="Freigabe im Vier-Augen-Prinzip" start={504} end={574} note="Kapitel 7 aus „Business Impact Analyse in Kopexa“" />
 Wie eine BIA final freigegeben wird, steuert ein Space-Setting:
 
 <Path items={[
