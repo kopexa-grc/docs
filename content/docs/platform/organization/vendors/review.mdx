@@ -4,7 +4,7 @@ icon: ShieldCheck
 description: So führst du regelmäßige Sicherheitsüberprüfungen für Lieferanten durch und dokumentierst sie auditfest.
 ---
 
-Normen wie **ISO 27001 (A.5.20–A.5.23)** und **NIS2** verlangen, dass **kritische Lieferanten regelmäßig überprüft** werden. Kopexa automatisiert diesen Prozess.
+Normen wie **ISO 27001 (A.5.20–A.5.23)** und **NIS2** verlangen, dass **kritische Lieferanten regelmäßig überprüft** werden. Kopexa plant die Überprüfung je Lieferant und meldet, wenn sie fällig ist.
 
 <Callout title="Fragebogen und Auswertung">
 Die Sicherheitsbewertung, die du an einen Lieferanten verschickst, ist eine **Umfrage** vom Typ Lieferanten-Risikobewertung. Wie du den Fragebogen aufbaust, Vorlagen pflegst, Ergebnisse auswertest und archivierst, liest du unter [Umfragen](/platform/settings/surveys). Hier geht es nur um die lieferantenspezifischen Schritte.
@@ -12,17 +12,30 @@ Die Sicherheitsbewertung, die du an einen Lieferanten verschickst, ist eine **Um
 
 ## Review-Mechanismus in Kopexa
 
-![Lieferanten-Review-Flow](./images/vendor-review.png)
+![Karte „Überprüfung“ auf der Lieferanten-Detailseite](./images/vendor-review.png)
+
+Rechts auf der Detailseite steht die Karte **Überprüfung**. Sie zeigt:
+
+- **Status:** Ausstehend, Genehmigt, Überfällig, Änderungen angefordert oder Nicht geplant.
+- **Überprüfungsintervall:** Monatlich, Vierteljährlich, Zweimal jährlich, Jährlich oder Nie.
+- **Nächste Überprüfung** und **Letzte Überprüfung**.
+- **Überprüfer:** die Person, die die Überprüfung genehmigt.
+
+Intervall und Überprüfer änderst du über das Zahnrad der Karte. Im Lieferantenverzeichnis zeigt die Spalte **Überprüfung** diesen Stand für alle Lieferanten.
 
 <Mermaid
   chart={`
 graph TD
-    A[Ausstehende Überprüfung] -->|Review durchführen| B[Überprüft]
-    B -->|Review-Zyklus fällig| A
-    B -->|Status ändern bei SLA-/Risikoänderung| A
-    A -->|Auditor fordert Nachweis| B
+    A[Ausstehend] -->|Genehmigen| B[Genehmigt]
+    A -->|Ablehnen| C[Änderungen angefordert]
+    C -->|Überprüfung erneut anfordern| A
+    B -->|Fälligkeit rückt näher, Aufgabe wird angelegt| A
+    A -->|Termin überschritten| D[Überfällig]
+    D -->|Genehmigen| B
     style A fill:#fff7ed,stroke:#fb923c
     style B fill:#ecfdf5,stroke:#34d399
+    style C fill:#fef2f2,stroke:#f87171
+    style D fill:#fef2f2,stroke:#f87171
 `}
  />
 
@@ -35,15 +48,17 @@ graph TD
 
 ## Workflow
 
-1. **Review-Zyklus festlegen:** z. B. jährlich für kritische Vendoren, alle 2 Jahre für Low-Risk.  
-2. **Automatische Erinnerung:** Kopexa benachrichtigt Reviewer vor Fälligkeit.  
-3. **Review durchführen:** SLA, Auth, Risiko prüfen, Status aktualisieren.  
-4. **Änderungen dokumentieren:** Alle Anpassungen versioniert und nachvollziehbar.
+1. **Intervall und Überprüfer festlegen:** z. B. jährlich für kritische Lieferanten. Das Intervall kannst du schon beim Anlegen wählen, sonst gilt jährlich.  
+2. **Fälligkeit:** 30 Tage vor der nächsten Überprüfung (bei monatlichem Intervall 14 Tage) setzt Kopexa den Status auf **Ausstehend** und legt am Lieferanten die Aufgabe **„Überprüfung ausstehend“** an. Ist der Termin überschritten, steht der Status auf **Überfällig**.  
+3. **Review durchführen:** SLA, Authentifizierung, Verträge und Risiko prüfen. Der Überprüfer klickt in der Karte auf **Genehmigen** oder **Ablehnen**. Das geht nur, solange der Lieferant nicht auf **Handlungsbedarf** steht, also ein Verantwortlicher zugewiesen und das Risiko bewertet ist.  
+4. **Ergebnis:** Nach dem Genehmigen steht der Status auf **Genehmigt**, die letzte Überprüfung auf heute, und die nächste berechnet Kopexa aus dem Intervall. Kopexa speichert dabei, wer genehmigt hat. Nach **Ablehnen** steht der Status auf **Änderungen angefordert**, mit **Überprüfung erneut anfordern** geht er zurück auf Ausstehend.
+
+Mehrere Lieferanten auf einmal markierst du im Verzeichnis über die Mehrfachauswahl und **Review erledigt**. Kopexa setzt dann für jeden Lieferanten mit Intervall, der nicht auf Handlungsbedarf steht, das Review-Datum auf jetzt und dich als Reviewer.
 
 ## Best Practices
 
 - **Risikoorientierte Intervalle:** Kritische Lieferanten öfter prüfen.  
 - **Review mit Nachweisen kombinieren:** Alle Dokumente und Checklisten hochladen.  
-- **Kontinuierliches Monitoring:** Bei Vorfällen (Vorfälle) sofortige Neubewertung.
+- **Kontinuierliches Monitoring:** Bei Vorfällen sofort neu bewerten.
 
-Kopexa stellt sicher, dass **Lieferantenüberprüfungen** nicht nur ein Häkchen sind, sondern Teil eines **lebendigen Sicherheitsprozesses** – inklusive Audit-Trail.
+So wird die **Lieferantenüberprüfung** Teil eines laufenden Sicherheitsprozesses: Wann zuletzt genehmigt wurde und wann die nächste Überprüfung fällig ist, steht direkt am Lieferanten.

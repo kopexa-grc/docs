@@ -8,27 +8,30 @@ Neue Lieferanten werden im **Lieferanten-Modul** zentral erfasst. Dies schafft d
 
 ## Schritt-für-Schritt-Anleitung
 
-1. **In der Liste auf „+ Lieferant hinzufügen“ klicken**  
-   → Rechts oben im Lieferantenverzeichnis.
+1. **In der Liste auf „Lieferant hinzufügen“ klicken**  
+   → Rechts oben im Lieferantenverzeichnis. Es öffnet sich ein Assistent in drei Schritten. Pflicht ist nur der Name, alles Weitere kannst du auch später beim Lieferanten ergänzen.
 
-2. **Basisinformationen erfassen:**
-   - **Website:** URL der offiziellen Anbieter-Seite.
-   - **Name:** Klarer Name des Anbieters (z. B. „OVH Cloud“).
-   - **Beschreibung:** Kurzbeschreibung der bereitgestellten Leistungen (z. B. „Cloud-Hosting für unsere Produktionssysteme“).
+2. **Schritt „Lieferant“:**
+   - **Name (Pflicht):** Klarer Name des Anbieters (z. B. „OVH Cloud“).
+   - **Website:** z. B. `ovhcloud.com`. Daran erkennt Kopexa das Logo.
+   - **Wofür nutzt ihr ihn?:** Kurzbeschreibung der bereitgestellten Leistungen (z. B. „Cloud-Hosting für unsere Produktionssysteme“).
 
-   ![Dialog „Neuen Lieferant erstellen“](./images/vendors-create.png)
+   ![Assistent „Lieferant hinzufügen“](./images/vendors-create.png)
 
-3. **Weitere Angaben (optional, aber empfohlen):**
-   - **Kategorie/Kritikalität:** Kritisch/nicht-kritisch – dient der späteren Priorisierung.
-   - **Primärer Ansprechpartner:** Verantwortliche Person im Unternehmen für diesen Lieferanten.
-   - **Vertragsstatus:** z. B. „AVV vorhanden“ oder „in Verhandlung“.
+3. **Schritt „Einordnung“ (optional, aber empfohlen):**
+   - **Verantwortlich:** Wer kümmert sich in deinem Unternehmen um diesen Lieferanten?
+   - **Prüfintervall:** Monatlich, Vierteljährlich, Zweimal jährlich, Jährlich oder Nie.
+   - **Geschäftskritikalität:** Wie schlimm wäre ein Ausfall? Zur Wahl stehen Keine, Niedrig, Mittel, Hoch und Sehr hoch, dazu „Nicht bewertet“. Zu jeder Stufe zeigt Kopexa, was sie bedeutet, etwa bei Hoch: „Ohne ihn stehen wichtige Abläufe still.“
+   - **Labels:** zum Gruppieren und Filtern.
 
-4. **Speichern:** Der Lieferant wird mit dem Status **„Ausstehende Überprüfung“** angelegt.
+4. **Schritt „Überprüfen“:** Du siehst alle Angaben noch einmal und änderst sie bei Bedarf. Mit **Anlegen** legst du den Lieferanten an. Über **Jetzt anlegen** geht das auch schon aus einem früheren Schritt.
+
+Ein neuer Lieferant steht auf **Handlungsbedarf**, bis ein Verantwortlicher zugewiesen und das Risiko bewertet ist. Danach wechselt der Status auf **Aktiv**.
 
 ## Best Practices beim Anlegen
 
 - **Kritikalität definieren:** Je höher die Kritikalität, desto enger die Prüfintervalle.  
 - **Alle relevanten Daten gleich mit erfassen:** erleichtert das spätere Mapping und die Audit-Vorbereitung.  
-- **DSGVO-relevant?** Bei Datenverarbeitung unbedingt AV-Vertrag und Datenschutz-Links hinzufügen.
+- **DSGVO-relevant?** Verarbeitet der Lieferant Daten in deinem Auftrag, lege den AV-Vertrag im Reiter **Verträge** an. Ob er vorliegt, zeigt die Ampel im Reiter **Datenverarbeitung**, siehe [AVV und Drittländer](../contracts/datenschutz.mdx).
 
-Nach dem Anlegen gelangst du auf die **Detailansicht**, wo SLA, Authentifizierung, Dokumente und Risiken gepflegt werden.
+In der **Detailansicht** pflegst du danach SLA, Authentifizierung, Verträge, Dokumente und Risiken.

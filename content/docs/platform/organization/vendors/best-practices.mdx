@@ -52,8 +52,8 @@ Lege **Tiers** fest:
   - **Tier 4 – Niedrig:** Keine Sicherheitsrelevanz (z. B. Catering).
 
 ### In Kopexa:
-Beim Anlegen eines Lieferanten im Feld **„Kritikalität“** das Tier wählen.  
-Später kannst du daran automatische **Review-Intervalle** knüpfen.
+Beim Anlegen eines Lieferanten wählst du im Feld **„Geschäftskritikalität“** eine Stufe: Keine, Niedrig, Mittel, Hoch oder Sehr hoch (dazu „Nicht bewertet“). Ordne deine Tiers diesen Stufen zu, z. B. Tier 1 = Sehr hoch.  
+Das **Prüfintervall** legst du im selben Schritt fest. Es hängt nicht automatisch an der Kritikalität, wähle es passend zur Stufe.
 
 ## Schritt 2 – Due Diligence & Onboarding
 
@@ -70,7 +70,7 @@ Bevor ein Lieferant „live“ geht, solltest du **prüfen**, ob er deine Sicher
 Du brauchst verlässliche, standardisierte Informationen. Manuelles Abfragen per Mail ist fehleranfällig.
 </Callout>
 
-Mit Kopexa kannst du im **Survey-/Questionnaire-Modul** eigene oder vordefinierte Fragebögen nutzen:
+Fragebögen verwaltest du in Kopexa unter **Einstellungen → Umfragen**, mit Vorlagen oder eigenen Fragen. Verschickt werden sie beim Lieferanten im Reiter **Bewertungen**, siehe [Bewertungen](./bewertungen.mdx). Typische Fragen:
 
 - Hat der Lieferant ein ISO 27001- oder SOC 2-Zertifikat?
 - Führt er Penetrationstests durch?
@@ -80,8 +80,8 @@ Mit Kopexa kannst du im **Survey-/Questionnaire-Modul** eigene oder vordefiniert
 
 <Callout title="Praxisbeispiel" type="success">
 Erstelle in Kopexa einen **„Lieferanten-Sicherheitsbewertung 2025“-Fragebogen**.  
-Versende ihn direkt an den Lieferanten. Kopexa erinnert ihn vor Fristende und zeigt dir überfällige Bewertungen an.  
-Antworten und Zertifikate werden versioniert beim Lieferanten gespeichert – **Audit-Trail inklusive**.
+Versende ihn direkt an den Lieferanten. Kopexa erinnert ihn an die Frist und zeigt dir überfällige Bewertungen an.  
+Genehmigst du die Bewertung, hält Kopexa Antworten und Ergebnis fest, und sie stehen danach am Lieferanten.
 </Callout>
 
 ### Vertragsbausteine
@@ -90,15 +90,16 @@ Antworten und Zertifikate werden versioniert beim Lieferanten gespeichert – **
 - **DSGVO:** AVV, TOMs, Sub-Prozessor-Liste.
 
 **In Kopexa:**  
-Lade Verträge und AVV als **Dokumente** hoch und verknüpfe sie mit dem Lieferanten.  
+Lege Verträge und AVV im Reiter **Verträge** des Lieferanten an, mit Laufzeit, Kündigungsfristen und unterschriebenem Exemplar. Ob ein AVV vorliegt, zeigt die Ampel im Reiter **Datenverarbeitung**, siehe [Verträge](../contracts/index.mdx).  
 Offene Punkte kannst du als **Aufgabe** anlegen („Pentest-Report nachreichen“).
 
 ## Schritt 3 – Lieferanten-Details vollständig pflegen
 
 Ein sauber gepflegter Lieferanten-Datensatz spart später viel Zeit:
 
-- **SLA-Block:** Vertragsstatus, Laufzeit, Verfügbarkeit.
-- **Auth-Block:** MFA-Status, SSO/SAML, Admin-Trennung.
+- **SLA-Block:** SLA vorhanden, Laufzeit, Verfügbarkeit, Reaktionszeiten.
+- **Auth-Block:** Authentifizierungsmethode, SSO, 2FA, Passwortanforderungen.
+- **Verträge und Datenverarbeitung:** Verträge mit Fristen, AVV-Ampel, Verarbeitungsorte und Drittländer.
 - **Kontakte:** Technik, Datenschutz, Notfall.
 - **Assets:** Welche Systeme/Daten sind betroffen?
 - **Reviewbereich:** Intervall, Reviewer, letzte/nächste Prüfung.
@@ -116,8 +117,8 @@ Risiken ändern sich – daher: **regelmäßige Reviews**.
 - **Tier 3/4:** alle 1–2 Jahre
 
 <Callout title="In Kopexa" type="success">
-Lege pro Lieferant einen **Review-Intervall** fest, Kopexa erinnert automatisch.  
-Ein Review kann als **Aufgabe mit Checkliste** durchgeführt werden: Zertifikate prüfen, Sub-Prozessor-Liste, Backup-Tests, MFA-Quote etc.
+Lege pro Lieferant ein **Überprüfungsintervall** fest: Monatlich, Vierteljährlich, Zweimal jährlich oder Jährlich. Längere Intervalle bietet Kopexa nicht an. Vor der Fälligkeit setzt Kopexa die Überprüfung auf „Ausstehend“ und legt eine Aufgabe „Überprüfung ausstehend“ an.  
+Der Überprüfer prüft dann Zertifikate, Sub-Prozessor-Liste, Backup-Tests, MFA-Quote etc. und genehmigt die Überprüfung, siehe [Reviews & Überwachung](./review.mdx).
 </Callout>
 
 ## Schritt 5 – Vorfälle managen
@@ -126,7 +127,7 @@ Was tun, wenn ein Lieferant einen Sicherheitsvorfall hat?
 
 - Meldewege und Fristen im Vertrag festlegen.
 - Vorfall im **Kopexa-Vorfall-Modul** erfassen.
-- Betroffene Assets und Lieferant verknüpfen.
+- Betroffene Assets und Risiken am Vorfall verknüpfen.
 - Sofortmaßnahmen als Aufgaben dokumentieren.
 - Lessons Learned → Risiken neu bewerten.
 
@@ -134,7 +135,7 @@ Was tun, wenn ein Lieferant einen Sicherheitsvorfall hat?
     chart='
 graph TD
   A[Vorfall entdeckt] --> B[Vorfall in Kopexa erfassen]
-  B --> C[Lieferant & betroffene Assets verknüpfen]
+  B --> C[Betroffene Assets & Risiken verknüpfen]
   C --> D["Sofortmaßnahmen (Aufgaben)"]
   D --> E[Lessons Learned / Kontrollen anpassen]
   E --> F[Risikoneubewertung & Review]
@@ -158,7 +159,7 @@ Mögliche Kennzahlen:
 * Zeit bis Vorfall-Schließung.
 * DSAR-Durchlaufzeit mit Lieferanten-Beteiligung.
 
-Kopexa ermöglicht Filter, Exporte und Reports.
+Im Lieferantenverzeichnis filterst du z. B. nach Kritikalität, Status und Überprüfung.
 
 ## Offboarding & Exit
 
@@ -184,11 +185,12 @@ Alle Beziehungen werden in Kopexa sichtbar:
 <Mermaid
     chart='
 graph LR
-  V[Lieferant] --> D[Dokumente & Verträge]
+  V[Lieferant] --> K[Verträge]
+  V --> D[Dokumente]
   V --> R[Risiken]
-  V --> C[Kontrollen]
+  V --> A[Assets]
   V --> W[Aufgaben]
   V --> P["Verarbeitungstätigkeiten (VVT)"]
-  V --> I[Vorfälle]
+  K --> C[Maßnahmen & Kontrollen]
   D --> E[Nachweis]
 ' />
