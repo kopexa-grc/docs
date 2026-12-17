@@ -28,6 +28,7 @@ import {
 	TR,
 	UL,
 } from "./components/mdx/typography";
+import { YouTube } from "./components/mdx/youtube";
 
 // Custom typography components for better readability (Mistral-inspired)
 // Note: We don't override 'code' here as fumadocs handles code blocks specially
@@ -68,6 +69,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
 		Accordion,
 		FeatureCard,
 		FeatureCards,
+		YouTube,
 		...components,
 	};
 }
