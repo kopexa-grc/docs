@@ -1,0 +1,125 @@
+---
+title: Übersicht (Dashboard)
+icon: House
+description: Die Startseite eines Space. Sie zeigt den Umsetzungsstand deiner Programme und alles, was gerade bei dir liegt.
+---
+
+Die **Übersicht** ist die Startseite jedes Space. Du erreichst sie über das Haus-Symbol ganz oben in der linken Leiste. Sie beantwortet zwei Fragen: Wie weit sind wir mit unseren Programmen, und was muss ich als Nächstes tun?
+
+![Übersicht mit Begrüßung, Programmen, fälligen Aufgaben und Maßnahmen](./images/dashboard.png)
+
+Die Übersicht besteht aus **Widgets**. Welche Widgets in welcher Breite zu sehen sind, legt fest, wer im Space Bearbeitungsrechte hat, und zwar für alle (siehe [Übersicht anpassen](#übersicht-anpassen)). Die Inhalte der Widgets sind dagegen persönlich: Jeder sieht seine eigenen Aufgaben, Maßnahmen, Reviews und Incidents.
+
+## Kopfzeile
+
+Oben steht eine Begrüßung mit deinem Vornamen und dem heutigen Datum. Rechts daneben zählt Kopexa deine Programme nach Ampel:
+
+- **Programme:** alle Programme im Space
+- **Im Soll:** Umsetzungsstand ab 90 %
+- **Beobachten:** ab 70 %
+- **Kritisch:** unter 70 %
+- **Leer:** Programme ohne Controls. Diese Zahl erscheint nur, wenn es solche Programme gibt. Ein leeres Programm zählt nie als kritisch.
+
+Gibt es noch keine Programme, fehlen die Zahlen.
+
+## Widgets
+
+### Programme
+
+Das Widget zeigt den Umsetzungsstand je Programm, darüber steht die Karte **Alle Programme** mit dem Gesamtstand.
+
+- **Prozentwert und Ampel:** umgesetzte Controls geteilt durch anwendbare Controls. Teilweise umgesetzte Controls zählen dabei als nicht erledigt, nicht anwendbare fallen heraus. Es gelten dieselben Schwellen wie in der Kopfzeile.
+- **Controls:** umgesetzt von anwendbar, zum Beispiel 86/123.
+- **Teilweise:** Anzahl der teilweise umgesetzten Controls.
+- **Lücken:** kleine Zähler für Controls ohne Verantwortlichen, ohne Maßnahme und ohne Nachweis. Ein Klick öffnet das Programm mit genau diesen Controls.
+
+Ein Programm ohne Controls zeigt **Keine Controls** und den Button **Controls übernehmen**. Sind alle Controls als nicht anwendbar markiert, steht dort **Nicht anwendbar** statt einer Prozentzahl. Über die Karte **Weiteres Programm aktivieren** übernimmst du ein weiteres Framework aus dem Katalog. Bei vielen Programmen blätterst du mit den Pfeilen oben rechts.
+
+Den Prozentwert rechnet Kopexa an einer Stelle aus. Programmliste, Programmkopf und Übersicht zeigen deshalb für dasselbe Programm immer dieselbe Zahl. Siehe auch [Programme](/platform/governance/programs).
+
+### Fällige Aufgaben
+
+Offene Aufgaben, die dir oder niemandem zugewiesen sind und in den nächsten 14 Tagen fällig werden. Überfällige Aufgaben sind immer dabei.
+
+- **Reiter:** Alle, Mir zugewiesen, Ohne Bearbeiter. Die Zahlen an den Reitern bleiben beim Umschalten stehen.
+- **Gruppen:** Überfällig (mit „seit X Tagen“), Diese Woche, Nächste Woche, Später.
+- **Übernehmen:** Bei Aufgaben ohne Bearbeiter trägst du dich mit einem Klick als Bearbeiter ein. Den Button sieht nur, wer Aufgaben anlegen darf.
+
+Den Zeitraum (7, 14 oder 30 Tage) stellst du beim [Anpassen](#übersicht-anpassen) ein. Mehr zu Aufgaben unter [Aufgaben](/platform/issues).
+
+### Meine Maßnahmen
+
+Maßnahmen, deren Verantwortlicher du bist und bei denen etwas fehlt:
+
+- **Nachweis fehlt:** Es gibt noch keinen Nachweis. Jede neue Maßnahme startet hier.
+- **Eingeschränkt:** Ein Nachweis ist ungültig oder fehlt, oder eine verknüpfte Aufgabe ist überfällig.
+
+Unter jeder Maßnahme stehen ihre Kennung und die Controls, die sie abdeckt. Siehe [Maßnahmen](/platform/compliance/control-implementations).
+
+![Untere Reihe: Meine Reviews, Offene Incidents und Risikolage](./images/dashboard-widgets.png)
+
+### Meine Reviews
+
+Wiederkehrende Überprüfungen und Dokumentfreigaben, bei denen du Owner, Approver, Delegate oder Reviewer bist. Dazu gehören Dokumente, Risiken, Lieferanten, Prozesse, Verarbeitungstätigkeiten, Nachweise und DSFAs.
+
+- **Reiter:** Alle, Überprüfungen, Freigaben
+- **Gruppen:** Überfällig und Steht an
+- Jede Zeile nennt Art, deine Rolle und das Intervall, zum Beispiel „Nachweis · Owner · jährlich“. Bei Freigaben steht, wie viele schon freigegeben haben.
+
+Ein Klick öffnet das Objekt.
+
+### Offene Incidents
+
+Offene Vorfälle, bei denen du Owner oder Delegate bist oder an einer verknüpften Aufgabe arbeitest, gruppiert nach Überfällig, In Arbeit und Offen. Jede Zeile zeigt Kennung, Schweregrad und deine Rolle.
+
+Gibt es Vorfälle ohne Verantwortlichen, weist das Widget darauf hin. Wer Vorfälle bearbeiten darf, sieht dazu den Button **Zuweisen**, der die Liste dieser Vorfälle öffnet.
+
+### Risikolage
+
+Die Verteilung aller Risiken im Space:
+
+- **hoch oder kritisch:** Risiken der Stufen D und E, je nach Umschalter brutto (initial) oder netto (Restrisiko)
+- **ohne Behandlungsstrategie:** Risiken, für die noch keine Strategie gewählt ist
+- **Heatmap:** 5×5-Matrix mit den Stufen A bis E, umschaltbar zwischen **Brutto** und **Netto**
+
+Einen Durchschnitt zeigt das Widget absichtlich nicht: Ein kritisches Risiko neben neun niedrigen soll nicht als „mittel“ erscheinen. Siehe [Risiken](/platform/compliance/risks).
+
+### KPI-Trend
+
+Dieses Widget ist im Standard nicht eingeblendet und lässt sich beim Anpassen hinzufügen. Es zeigt, wie sich die Zielerreichung deiner KPIs entwickelt. Einstellbar sind:
+
+- **Zeitraum:** 3, 6 oder 12 Monate
+- **Ansicht:** Statusverteilung oder Ø Zielerreichung
+- **KPIs:** alle, nur strategische oder nur operative
+
+In einem Drittel der Breite zeigt das Widget eine kompakte Fassung, ab halber Breite das volle Diagramm mit Achsen. Siehe [KPIs](/platform/governance/kpis).
+
+### Gemeinsames Verhalten
+
+- **Alle ansehen** öffnet die vollständige Liste im jeweiligen Modul.
+- Jedes Widget zeigt bis zu 20 Einträge, darunter steht ein Link auf die weiteren.
+- Hat ein Widget nichts für dich, erklärt es, was dort erscheinen würde, und verlinkt auf das Modul.
+- Kann ein Widget gerade nicht geladen werden, zeigt es **Nicht verfügbar**. Die anderen Widgets arbeiten normal weiter.
+
+## Übersicht anpassen
+
+Mitglieder mit Bearbeitungsrechten im Space sehen rechts in der Kopfzeile den Button **Dashboard anpassen**. Das Layout gilt für alle im Space.
+
+![Bearbeitungsmodus mit Widget-Leiste rechts](./images/dashboard-anpassen.png)
+
+Im Bearbeitungsmodus hat jedes Widget eine eigene Leiste:
+
+- **Griff** links: Widget per Ziehen verschieben
+- **Pfeile:** Widget nach vorne oder nach hinten setzen
+- **Breite:** Ein Drittel, Halb, Zwei Drittel oder Volle Breite. **Programme** gibt es nur in voller Breite.
+- **Zeitraum** (nur Fällige Aufgaben): 7, 14 oder 30 Tage
+- **Einstellungen** (nur KPI-Trend): Zeitraum, Ansicht und KPI-Typ
+- **X:** Widget entfernen
+
+Rechts listet die Seitenleiste **Widgets** auf, was **im Layout** ist und was **verfügbar** ist. Mit **Hinzufügen** holst du ein Widget zurück. Oben stehen **Speichern**, **Abbrechen** und **Auf Standard zurücksetzen**.
+
+Das Standard-Layout ist: Programme in voller Breite, darunter Fällige Aufgaben und Meine Maßnahmen je halb, darunter Meine Reviews, Offene Incidents und Risikolage je ein Drittel.
+
+<Callout title="Gleichzeitig bearbeitet">
+Hat jemand anderes das Layout gespeichert, während du es bearbeitest, speichert Kopexa deine Änderungen nicht, damit nichts überschrieben wird. Lade dann mit **Aktuelles Layout laden** den neuen Stand und passe ihn erneut an.
+</Callout>
